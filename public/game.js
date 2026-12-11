@@ -324,7 +324,7 @@ function phys(dt){
   a+=G*0.45*Math.sin(tk.pg);
   fw+=a*dt;if(fw<-11)fw=-11;if(!g&&!b&&Math.abs(fw)<0.5)fw=0;tk.aL=a;
   const pw=g*clamp(fw/16,0,1);
-  const sf=clamp(fw/6,-1,1)/(1+Math.abs(fw)/45),tgt=-s*S.steer*sf*(1+0.5*l)*(1+0.2*pw);
+  const sf=clamp(fw/6,-1,1)/(1+Math.abs(fw)/15),tgt=-s*S.steer*sf*(1+0.5*l)*(1+0.08*pw);
   tk.w+=(tgt-tk.w)*Math.min(1,9*dt);
   const gr=S.grip*(off?0.75:1)*(zn==='mud'?0.55:1)*(1-0.3*Math.max(l,0)+0.35*Math.max(-l,0))*(1-0.08*pw)*(b&&fw>8?0.75:1);
   lt*=Math.exp(-gr*dt);fw-=Math.sign(fw)*Math.min(Math.abs(fw),Math.abs(lt)*0.1*dt);
@@ -342,7 +342,7 @@ function phys(dt){
  const rT=clamp(tk.w*fw*0.02,-0.34,0.34);tk.rv+=((rT-tk.roll)*30-tk.rv*1.9)*dt;tk.roll+=tk.rv*dt;
  const pT=clamp(-tk.aL*0.02+l*0.035,-0.22,0.18);tk.pv+=((pT-tk.pitch)*28-tk.pv*2.2)*dt;
  /* looks loose, drives tight: the body swings its tail out on its own spring, physics ignore it */
- const dT=onG?clamp(tk.w*clamp(fw/14,0,1)*0.24+tk.lt*0.05+(g&&gear===0&&fw<14&&fw>1?Math.sin(clock*9)*0.06:0),-0.45,0.45):tk.dv*0.6;tk.dvv=(tk.dvv||0)+((dT-(tk.dv||0))*24-(tk.dvv||0)*3)*dt;tk.dv=(tk.dv||0)+tk.dvv*dt;tk.pitch+=tk.pv*dt;
+ const dT=onG?clamp(tk.w*clamp(Math.abs(fw),0,32)*0.022+tk.lt*0.03+(g&&gear===0&&fw<14&&fw>1?Math.sin(clock*9)*0.06:0),-0.45,0.45):tk.dv*0.6;tk.dvv=(tk.dvv||0)+((dT-(tk.dv||0))*22-(tk.dvv||0)*6.5)*dt;tk.dv=(tk.dv||0)+tk.dvv*dt;tk.pitch+=tk.pv*dt;
  if(mode==='drive')for(const h of HZ){h.cd-=dt;if(h.r&&h.cd<=0&&near(h,h.g.position.y)&&hdist(h,tk)<h.r+1.3)hit(h)}
  return off;
 }
@@ -449,8 +449,8 @@ $('#nextl').addEventListener('click',()=>{setLevel(lv+1);start()});
 $('#rg').addEventListener('click',()=>setMode('garage'));$('#back').addEventListener('click',()=>setMode('garage'));
 $('#mute').addEventListener('click',()=>{setMute(!muted);if(!muted)audioInit()});
 const padEl=$('#pad'),knob=$('#knob');let knobR=40;new ResizeObserver(()=>{knobR=Math.max(20,padEl.clientWidth/2-50)}).observe(padEl);
-const SR=62;/* px of slide for full lock, measured from where the thumb lands */
-function padMove(e){let d=e.clientX-pad.x0;if(Math.abs(d)>SR){pad.x0+=d-Math.sign(d)*SR;d=Math.sign(d)*SR}pad.s=Math.abs(d)<5?0:(d-Math.sign(d)*5)/(SR-5);pad.l=0}
+const SR=80;/* px of slide for full lock, measured from where the thumb lands */
+function padMove(e){let d=e.clientX-pad.x0;if(Math.abs(d)>SR){pad.x0+=d-Math.sign(d)*SR;d=Math.sign(d)*SR}const u=Math.abs(d)<5?0:(d-Math.sign(d)*5)/(SR-5);pad.s=0.35*u+0.65*u*Math.abs(u);pad.l=0}
 padEl.addEventListener('pointerdown',e=>{if(pad.down)return;padEl.setPointerCapture(e.pointerId);pad.id=e.pointerId;pad.x0=e.clientX;pad.down=1;pad.on=1;padMove(e);padEl.classList.add('on');e.preventDefault()});
 padEl.addEventListener('pointermove',e=>{if(pad.down&&e.pointerId===pad.id)padMove(e)});
 const padUp=e=>{if(e.pointerId!==pad.id)return;pad.on=0;pad.down=0;pad.s=pad.l=0;padEl.classList.remove('on')};padEl.addEventListener('pointerup',padUp);padEl.addEventListener('pointercancel',padUp);
