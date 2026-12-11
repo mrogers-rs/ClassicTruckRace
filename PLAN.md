@@ -62,7 +62,8 @@ Files (in `public/`, published by Cloudflare Pages from `main`): `index.html` is
 
 ## Controls (changed)
 - Tilt steering was too hard. Default is now a thumb slide strip (left thumb, floating centre where you touch down) with Gas and Brake stacked under the right thumb. Trucks auto-level in the air.
-- Handling: grip roughly doubled and yaw response quicker, so the truck goes where you point it. The loose look is now cosmetic: soft body roll, deep squat and dive, and a springy tail-out drift angle with countersteer, tyre smoke and squeal that the physics ignore. Tilt remains an opt-in checkbox in the garage.
+- Handling: grip roughly doubled and yaw response quicker, so the truck goes where you point it. The loose look is now cosmetic: soft body roll, deep squat and dive, and a springy tail-out drift angle with countersteer, tyre smoke and squeal that the physics ignore.
+- Staying on the road at speed: trucks no longer spin in the air and touch down pointing where they are travelling; the camera looks further ahead and sits higher as speed rises; steering lag halved; roads run straight through every jump (bends faded out of jump zones, never sharpened elsewhere). Tilt remains an opt-in checkbox in the garage.
 
 ## Decisions so far
 - Time limits vary by round. Portrait. Rivals on the road. Cosmetic damage. Looser, more powerful handling. Realistic V8 rumble. Dirt roads and very hilly terrain with lots of air.
