@@ -77,104 +77,131 @@ footer{padding:26px max(5vw,16px);color:var(--mut);font-size:14px;max-width:1000
   </div>
 </div>
 
-<nav class="toc scroll"><a href="#pitch">Pitch</a><a href="#rounds">Rounds</a><a href="#racing">Rivals and damage</a><a href="#roster">Trucks</a><a href="#chaos">Road chaos</a><a href="#controls">Controls</a><a href="#look">Look and sound</a><a href="#tech">Tech</a><a href="#milestones">Milestones</a><a href="#questions">Questions</a></nav>
+<nav class="toc scroll"><a href="#story">Story</a><a href="#rounds">Rounds</a><a href="#levels">Level ideas</a><a href="#variety">Variety</a><a href="#air">Big air</a><a href="#stadium">Stadium</a><a href="#roster">Trucks</a><a href="#controls">Controls</a><a href="#tech">Tech</a><a href="#milestones">Milestones</a><a href="#questions">Questions</a></nav>
 <main>
-<section id="pitch">
-  <h2>The pitch</h2>
-  <p class="lede">You are the county's least reliable delivery driver. Each mission hands you the keys to a different made-up classic 4x4 and a deadline. Get from the start banner to the finish banner before the clock runs out, while rival trucks shove past and the countryside throws cows, tractors and stranger things into the road.</p>
+<section id="story">
+  <h2>The story</h2>
+  <p class="lede">Gran Halvorsen runs the last independent haulage yard in Cutbank County. Her fleet is a lot full of loud old 4x4s, and you are her grandkid, the least reliable driver on the payroll. Sterling Freight, with its shiny new trucks and smug owner Royce Sterling, wants the county haulage contract. The county will give it to whoever proves they can deliver anything, anywhere, on time.</p>
   <div class="pill">
-    <div><b>Loose and powerful</b>Low grip, huge torque, soft springs. The tail steps out whenever you give it throttle.</div>
-    <div><b>Loud</b>A modelled V8: lumpy idle, deep burble, exhaust pops when you lift off.</div>
-    <div><b>Cartoon garage look</b>Flat cel shading, thick ink outlines, comic shouts and speed lines.</div>
-    <div><b>Crowded road</b>Rival trucks, livestock, farm traffic and stranger things, scripted and random.</div>
+    <div><b>One job per level</b>Every level is a delivery with a reason for the deadline: milk before it turns, a pie before judging, sandbags before the levee goes, a part for the summit weather station.</div>
+    <div><b>Gran on the CB</b>Short radio lines during the drive ("That's my good pie, sugar!") and a two- or three-panel comic intro before each level, drawn in the game's own cel style.</div>
+    <div><b>Sterling's crew are the rivals</b>Three named Sterling drivers with their own trucks and attitudes. They get meaner as the story goes on.</div>
+    <div><b>Finale in the stadium</b>The contract is settled at the Thunder Bowl, the county's stadium truck show: you against Royce, under the lights.</div>
   </div>
 </section>
 
 <section id="rounds">
-  <h2>Rounds and missions</h2>
-  <p>Missions come in rounds of four. Each mission features one truck and one route. <b>Each round sets its own time limit</b> for its missions, tuned to its route lengths and road surfaces. Beat the limit to clear the mission. Clear all four missions to unlock the next round. Your finishing place against the rivals earns stars.</p>
+  <h2>Rounds</h2>
+  <p>Six rounds, each a different region with its own terrain, light and weather: 18 road levels plus a 3-race stadium round. Each round has its own time limits. Clear a round to unlock the next; stars come from your finishing place.</p>
   <table class="stack">
-    <thead><tr><th>Round</th><th>Setting</th><th>Missions</th><th>Limit (draft)</th><th>Signature chaos</th></tr></thead>
+    <thead><tr><th>Round</th><th>Terrain</th><th>Levels</th><th>Light and weather</th></tr></thead>
     <tbody>
-      <tr><td>1 · County Line</td><td>Sunny farmland, blacktop and gravel</td><td>Milk Run · Feed Store Dash · Late for the Fair · Beat the Rain</td><td class="n">55 s</td><td>Cows, chickens, hay bales, a slow tractor</td></tr>
-      <tr><td>2 · Bottomland</td><td>Creeks and mud after a storm</td><td>Creek Crossing · Catfish Delivery · Bridge Out · Mudslinger</td><td class="n">70 s</td><td>Bridge-out jumps, mud, a floating outhouse, pigs</td></tr>
-      <tr><td>3 · Ridge Run</td><td>Pine switchbacks and logging roads</td><td>Sawmill Shift · Lookout Tower · Rockslide · Fog Bank</td><td class="n">80 s</td><td>Shed logs, rockfall, elk, cattle-guard jumps</td></tr>
-      <tr><td>4 · Harvest Moon</td><td>Night, headlights only</td><td>Combine Convoy · Corn Maze Shortcut · Crop Circles · Fireworks Finale</td><td class="n">75 s</td><td>Combines, the UFO, a tractor parade, fireworks</td></tr>
+      <tr><td>1 · County Line</td><td>Rolling farm hills, dirt roads, crests</td><td>Milk Run ✔ · Late for the Fair · Beat the Rain</td><td>Morning sun, noon haze, a storm that rolls in mid-level</td></tr>
+      <tr><td>2 · Bottomland</td><td>Creeks, mud, fords, broken bridges</td><td>Creek Crossing ✔ · Flood Stage · Moonshine Mile</td><td>Post-storm grey, heavy rain, night with fog in the hollows</td></tr>
+      <tr><td>3 · High Country</td><td>Pine ridges, switchbacks, a summit climb</td><td>Ridge Run ✔ · Fog Bank · Cloud Ladder</td><td>Clear, dawn fog, climbing through cloud to a golden summit</td></tr>
+      <tr><td>4 · The Big Drop</td><td>Savagely steep downhill</td><td>Gravity Check · Avalanche Chute · Runaway</td><td>Bright day, fresh snow, dusk</td></tr>
+      <tr><td>5 · Badlands</td><td>Desert mesas, canyons, dunes, a dry lake</td><td>Mesa Leap · Dust Devil · Dry Lake by Moonlight</td><td>Hard sun, a sandstorm, moonlit night</td></tr>
+      <tr><td>6 · Thunder Bowl</td><td>Stadium dirt-and-tarmac short track with steel ramps</td><td>Heat · Last Chance · Main Event</td><td>Night under floodlights, fireworks</td></tr>
     </tbody>
   </table>
-  <p class="note">Built so far: three levels, one from each of the first three rounds (Milk Run, Creek Crossing, Ridge Run), all on hilly dirt roads. Limits 62, 68 and 74 seconds.</p>
+  <p class="note">✔ = already playable.</p>
 </section>
 
-<section id="racing">
-  <h2>Rivals and damage</h2>
+<section id="levels">
+  <h2>Level ideas</h2>
+  <table class="stack">
+    <thead><tr><th>Level</th><th>The job</th><th>The drive</th></tr></thead>
+    <tbody>
+      <tr><td>Late for the Fair</td><td>Gran's pie has to reach the county fair before judging.</td><td>Hot hazy noon, fair traffic, a parade on the road; you finish over the fairground ramp into the show ring.</td></tr>
+      <tr><td>Beat the Rain</td><td>Get the hay into the barn before it gets soaked.</td><td>Starts sunny; the storm front crosses the level as you drive. The road darkens and grip drops. Lightning shows the road ahead.</td></tr>
+      <tr><td>Flood Stage</td><td>Sandbags to the levee before the river tops it.</td><td>Heavy rain, fords deeper than usual and a current that shoves the truck sideways, floating debris.</td></tr>
+      <tr><td>Moonshine Mile</td><td>Gran's "cough syrup" to the dance hall. Don't ask.</td><td>Night on headlights only, fireflies, fog pooled in the hollows, a revenuer's patrol car blocking the road.</td></tr>
+      <tr><td>Fog Bank</td><td>Mail run to the fire lookout tower.</td><td>Dawn fog: you see about 60 m ahead. Reflector posts and the CB help you read the bends.</td></tr>
+      <tr><td><b>Cloud Ladder</b></td><td>The summit weather station needs a part, and Royce bets you can't get it up there.</td><td>Inspired by the great mountain hill climbs: one long climb, about 3 minutes, up switchbacks with no guardrails. Pine forest, then the treeline, then bare rock and snow. The engine loses power as the air thins, and you climb up through the cloud layer to a golden summit.</td></tr>
+      <tr><td><b>Gravity Check</b></td><td>A wedding cake has to get down the mountain to the chapel.</td><td>Savagely downhill: grades of 15–25%. Speed is easy; stopping isn't. Brakes heat up, smoke and fade. There are runaway-truck escape ramps, and fat jumps where the road drops away. Optional star: the cake arrives with no hard landings.</td></tr>
+      <tr><td>Avalanche Chute</td><td>Get the ski patrol's gear down before the slope lets go.</td><td>Downhill on snow with low grip, and the avalanche itself chasing you down the slope in the mirror.</td></tr>
+      <tr><td>Runaway</td><td>A Sterling trailer broke loose on the pass.</td><td>Dusk descent chasing a runaway trailer, swerving through what it knocks over.</td></tr>
+      <tr><td><b>Mesa Leap</b></td><td>A shortcut across the canyons that only a lunatic would take.</td><td>The big-air level: canyon gaps and launch ramps with 3–4 seconds of air, slow motion at the top of the arc, and landing ramps built to catch you.</td></tr>
+      <tr><td>Dust Devil</td><td>Water to the stranded film crew.</td><td>A sandstorm: orange haze, gusts that push the truck, dust devils crossing the road, dunes to fly off.</td></tr>
+      <tr><td>Dry Lake by Moonlight</td><td>Fuel to a land-speed team before their run.</td><td>A flat-out lakebed at top speed under a starry sky, ending in a dune field with big jumps.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="variety">
+  <h2>Variety: terrain, weather and time of day</h2>
   <ul>
-    <li><b>Rivals:</b> the three trucks you didn't pick line up on the grid with you, and you start at the back. They swerve around most hazards, though not all. They slow down when they get far ahead and speed up when they fall far behind, so the race stays close. Contact is physical: you can shove them off the road, and they can do the same to you.</li>
-    <li><b>Passing:</b> beat the round's time limit. Place sets the stars: 1st gets three, 2nd two, any other finish one.</li>
-    <li><b>Damage is cosmetic:</b> the body dents where it was hit, headlights smash, the hood pops and flaps in the wind, bumpers hang, the glass cracks, and a battered engine smokes. It never changes handling or speed. Damage resets each mission.</li>
+    <li><b>Terrain:</b> rolling, mountain climb, savage descent, canyon jumps, flat-out lakebed, stadium. Surfaces: dirt, gravel, mud, wet, snow, sand, tarmac, and steel ramps.</li>
+    <li><b>Grip comes from the surface and weather</b> but stays readable: wet is about 85% grip, snow about 70%, sand pulls the truck around. The loose look stays the same everywhere.</li>
+    <li><b>Weather:</b> clear, heat haze, rain (with spray from tyres and puddles), storm fronts that arrive mid-level, fog, snow, sandstorm with wind.</li>
+    <li><b>Time of day:</b> dawn, noon, golden hour, dusk and night. At night every truck runs headlights and tail lights, so you can follow a rival's lights through the dark.</li>
+    <li><b>Special rules:</b> thin air on Cloud Ladder (less power near the top), brake fade on the descents, a current in the floods, wind in the sandstorm.</li>
+  </ul>
+</section>
+
+<section id="air">
+  <h2>Insane jumps</h2>
+  <ul>
+    <li><b>Built jumps, not just crests:</b> launch ramps and canyon gaps, each placed and sized for the truck's top speed so a clean run clears them with 2–4 seconds of air.</li>
+    <li><b>Landing ramps</b> on the far side slope away like a ski jump, so big air lands smooth instead of slamming.</li>
+    <li><b>Camera:</b> pulls back and up on big jumps, with a short slow-motion beat at the top of the arc, then snaps back for the landing.</li>
+    <li><b>Air control stays simple:</b> the truck still levels itself. Short of the gap means a splash or a tumble and a reset past the jump, costing a few seconds.</li>
+    <li><b>Air time is a bonus:</b> a running "air time" total on the results screen, and some levels give a star for it.</li>
+  </ul>
+</section>
+
+<section id="stadium">
+  <h2>Thunder Bowl: the stadium round</h2>
+  <p>A short closed track inside a packed stadium at night: banked dirt turns, a tarmac straight, rhythm whoops, and steel ramps that throw trucks 3 seconds into the air over the infield. Six trucks, four laps, with paint-trading contact. Floodlights, a crowd, fireworks when you win.</p>
+  <ul>
+    <li><b>Heat:</b> qualify by finishing in the top three.</li>
+    <li><b>Last Chance:</b> a shorter, rougher layout with a crossover jump.</li>
+    <li><b>Main Event:</b> you against Royce Sterling for the county contract.</li>
+    <li>Laps instead of a time limit: here you win by beating the other trucks, not the clock. Your trucks get stadium spec: bigger suspension, a roll cage and a wing.</li>
   </ul>
 </section>
 
 <section id="roster">
   <h2>The trucks</h2>
-  <p>All names and makes are invented. Each one is a recognisable type and era rather than a copy of a real model.</p>
+  <p>All names and makes are invented. Each one is a recognisable type and era rather than a copy of a real model. New trucks unlock as rounds are cleared.</p>
   <table class="stack">
     <thead><tr><th>Truck</th><th>Type and era</th><th>How it drives</th></tr></thead>
     <tbody>
-      <tr><td>Halvorsen Coyote '68</td><td>Short-wheelbase half-cab 4x4, late 60s</td><td>Most power for its weight, twitchy, hops over bumps</td></tr>
-      <tr><td>Dunmore Roamer '74</td><td>Full-size two-door SUV, mid 70s</td><td>Big-block pull, top speed, wallows in corners</td></tr>
-      <tr><td>Granger Sidestep '79</td><td>Square-body stepside pickup, late 70s</td><td>Least grip in the game; drifts everywhere</td></tr>
-      <tr><td>Stallworth Haymaker '61</td><td>Rounded early-60s farm pickup</td><td>Torquey, the only one with a bit of bite</td></tr>
-      <tr><td>Brixton Mule '66 (bonus)</td><td>Ex-military flat-fender utility 4x4</td><td>Nimble, slow, great off-road</td></tr>
-      <tr><td>Ostrander Homesteader '77 (bonus)</td><td>Wood-panel full-size wagon</td><td>Heavy, floaty, a boat with a V8</td></tr>
+      <tr><td>Halvorsen Coyote '68</td><td>Short-wheelbase half-cab 4x4, late 60s</td><td>Quickest launch, light and jumpy</td></tr>
+      <tr><td>Dunmore Roamer '74</td><td>Full-size two-door SUV, mid 70s</td><td>Big-block pull, top speed</td></tr>
+      <tr><td>Granger Sidestep '79</td><td>Square-body stepside pickup, late 70s</td><td>Tail-happy, great on gravel</td></tr>
+      <tr><td>Stallworth Haymaker '61</td><td>Rounded early-60s farm pickup</td><td>Torquey and planted: the climber</td></tr>
+      <tr><td>Brixton Mule '66</td><td>Ex-military flat-fender utility 4x4</td><td>Slow, nimble, unbothered by mud and snow</td></tr>
+      <tr><td>Ostrander Homesteader '77</td><td>Wood-panel full-size wagon</td><td>Heavy and floaty: a boat with a V8, built for downhill</td></tr>
+      <tr><td>Stadium specs</td><td>Any truck you own, with cage, long-travel suspension and a wing</td><td>Huge air, quick steering</td></tr>
     </tbody>
   </table>
-</section>
-
-<section id="chaos">
-  <h2>Road chaos</h2>
-  <p>Hazards come from one system with three kinds of trigger: placed on the route and set off as the leading truck approaches, timed by the mission script, or drawn from a small random pool for each round. Rivals can hit them too.</p>
-  <ul>
-    <li><b>Livestock:</b> cows crossing, chickens scattering, pigs running the same way you are.</li>
-    <li><b>Farm traffic:</b> tractors, combines, a hay wagon dropping bales, a mail truck stopping at every box.</li>
-    <li><b>Terrain:</b> jumps, mud, washboard gravel, potholes, creek fords, cattle guards.</li>
-    <li><b>The unexpected:</b> a UFO beaming up cows (and trucks), a runaway outhouse, a wedding procession, a crop duster, a tornado on the horizon.</li>
-  </ul>
 </section>
 
 <section id="controls">
   <h2>Controls</h2>
-  <p>The game is played in portrait, holding the phone upright the way you normally would.</p>
+  <p>Portrait, two thumbs.</p>
   <table class="stack">
-    <thead><tr><th>Input</th><th>On the ground</th><th>In the air</th></tr></thead>
+    <thead><tr><th>Input</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td>Tilt left and right</td><td>Steer. 22° of tilt is full lock, with a small dead zone around level.</td><td>No effect</td></tr>
-      <tr><td>Tilt forward (top away)</td><td>Weight to the nose: sharper turn-in, a looser tail</td><td>Nose down</td></tr>
-      <tr><td>Tilt back (top toward you)</td><td>Weight to the rear: more traction, a harder launch, lazier steering</td><td>Nose up</td></tr>
-      <tr><td>Gas (right thumb)</td><td>Full throttle. Lifting off at speed pops the exhaust.</td><td>Revs the engine</td></tr>
-      <tr><td>Brake (left thumb)</td><td>Brake. Hold it when stopped to reverse.</td><td></td></tr>
+      <tr><td>Steering strip (left thumb)</td><td>Put your thumb down anywhere on the strip and slide left or right. Steering gets gentler at speed. Let go to straighten.</td></tr>
+      <tr><td>Gas (right thumb)</td><td>Full throttle. Lifting off at speed pops the exhaust.</td></tr>
+      <tr><td>Brake (above Gas)</td><td>Brake; hold when stopped to reverse.</td></tr>
+      <tr><td>In the air</td><td>The truck levels itself to land on the slope ahead.</td></tr>
+      <tr><td>Tilt (optional)</td><td>Steer by tilting the phone, switched on in the garage.</td></tr>
     </tbody>
   </table>
-  <p>Whatever angle you hold the phone at when the countdown ends counts as "level" for forward and back tilt. Tap the tilt circle at any time to reset it. On iPhone, the game asks for motion access the first time you tap Drive. Motion sensors only work on a secure (https) page of the game's own, not inside an embedded preview like the one above. That is why tilt did nothing in the first preview.</p>
-</section>
-
-<section id="look">
-  <h2>Look and sound</h2>
-  <ul>
-    <li>Three-step cel shading, flat saturated colour, and thick black outlines on everything, dents included.</li>
-    <li>Two-tone roofs, side stripes, chrome bumpers and white wheels; puffy outlined clouds and patchwork fields.</li>
-    <li>Comic lettering for events (MOO!, BANG!, SWEET AIR!), radial speed lines, tyre smoke when you slide or spin the wheels, orange backfire flames.</li>
-    <li><b>Engine:</b> each V8 is built from its firing pattern: eight exhaust pulses per cycle with the uneven spacing and strength that give a cross-plane V8 its burble. Then come two slightly detuned "banks", saturation that grows with throttle, a lowpass that opens with revs, and a boosted low end for rumble. Idle wanders a little, like a lumpy cam. A 4-speed box shifts at about 5,700 rpm with a throttle cut and a pop. The nearest rival has its own engine voice, and tyres squeal when you slide.</li>
-    <li>Later: recorded engine samples layered under the modelled sound, plus a surf-rock and country-funk soundtrack.</li>
-  </ul>
 </section>
 
 <section id="tech">
   <h2>Tech plan</h2>
   <ul>
-    <li><b>Platform:</b> phone browser first, portrait, installable to the home screen; keyboard on desktop. App stores later with a native wrapper if wanted.</li>
-    <li><b>Engine:</b> three.js. The game code is one shared script that runs both full screen on its own page (where tilt works) and inside this plan page.</li>
-    <li><b>Hosting:</b> the ClassicTruckRace repo, published to Cloudflare Pages so you can open it on your phone over https.</li>
-    <li><b>Next steps in code:</b> TypeScript and Vite, routes and hazards as data files, wheel raycasts for hilly terrain.</li>
+    <li><b>Road engine 2.0 (the big one):</b> today's roads only run forwards, so they can't hairpin or loop. The new engine builds each road as a 3D path, which allows switchbacks for Cloud Ladder, steep descents, built ramps and gaps, and closed laps for the stadium. The terrain loads in chunks so long levels stay smooth on a phone.</li>
+    <li><b>Level files:</b> each level as data (path, heights, jumps, surface, hazards, weather, time of day, story lines), so new levels are mostly authoring rather than code.</li>
+    <li><b>Weather and light system:</b> sky and lighting presets, rain, snow, dust and fog effects, headlights at night, weather that changes mid-level.</li>
+    <li><b>Jump system:</b> launch and landing ramps sized from truck speed, air camera, slow motion, resets after a missed gap.</li>
+    <li><b>Story layer:</b> comic-panel intros and CB radio lines driven by the level files.</li>
+    <li><b>Platform and hosting stay the same:</b> phone browser, three.js, Cloudflare Pages from this repo.</li>
   </ul>
 </section>
 
@@ -183,12 +210,13 @@ footer{padding:26px max(5vw,16px);color:var(--mut);font-size:14px;max-width:1000
   <table class="stack">
     <thead><tr><th>Step</th><th>What you get</th><th>Done when</th></tr></thead>
     <tbody>
-      <tr><td>0 · Preview</td><td>Look, handling, rivals, damage, engine sound</td><td>Tilt feels right on your phone</td></tr>
-      <tr><td>1 · Vertical slice</td><td>Round 1 Mission 1 properly built: title, garage and results screens, tuned tilt</td><td>It's fun to replay on your phone</td></tr>
-      <tr><td>2 · Round 1</td><td>Four routes, hazard system, checkpoints, stars, saved progress</td><td>Round 1 can be played start to finish</td></tr>
-      <tr><td>3 · Art and audio</td><td>Modelled trucks, outline shader, sampled engines, music</td><td>Screenshots look like the target style</td></tr>
-      <tr><td>4 · Rounds 2–4</td><td>Twelve more missions, night driving, bonus trucks, paint shop</td><td>The full campaign can be finished</td></tr>
-      <tr><td>5 · Polish</td><td>Menus, settings, tutorial, installable app</td><td>Ready to share</td></tr>
+      <tr><td>✔ 0 · Feel</td><td>Three levels, handling, rivals, damage, V8, thumb steering</td><td>Done</td></tr>
+      <tr><td>1 · Road engine 2.0</td><td>New path-based roads, chunked terrain, level files; the three current levels ported</td><td>The current levels play the same, plus a test hairpin</td></tr>
+      <tr><td>2 · Big air</td><td>Jump system and <b>Mesa Leap</b></td><td>3-second jumps that feel great on your phone</td></tr>
+      <tr><td>3 · Weather and light</td><td>Rain, fog, snow, dust, night, headlights; <b>Beat the Rain</b> and <b>Moonshine Mile</b></td><td>Each looks and drives different</td></tr>
+      <tr><td>4 · Up and down</td><td><b>Cloud Ladder</b> (thin air) and <b>Gravity Check</b> (brake fade)</td><td>The climb and the descent are both playable</td></tr>
+      <tr><td>5 · Thunder Bowl</td><td>Laps, stadium, crowd, floodlights, stadium-spec trucks</td><td>The three stadium races are playable</td></tr>
+      <tr><td>6 · Story and the rest</td><td>Comic intros, CB radio, remaining levels, new trucks, difficulty pass</td><td>The campaign can be finished</td></tr>
     </tbody>
   </table>
 </section>
@@ -196,14 +224,15 @@ footer{padding:26px max(5vw,16px);color:var(--mut);font-size:14px;max-width:1000
 <section id="questions">
   <h2>Questions</h2>
   <ol>
-    <li><b>Feel:</b> is the slide loose enough now? Is 22° of tilt for full lock about right?</li>
-    <li><b>Rivals:</b> is three about right, and should they be polite or aggressive (deliberately ramming you)?</li>
-    <li><b>Stars:</b> earned by place, as now, or by time left?</li>
-    <li><b>Name:</b> keep "Backroad Bandits"?</li>
+    <li><b>Size:</b> 18 road levels plus the 3-race stadium round: about right, or fewer and bigger?</li>
+    <li><b>Story tone:</b> light comedy (Gran, the pie, the "cough syrup") as sketched, or more serious?</li>
+    <li><b>Cloud Ladder length:</b> about 3 minutes, against roughly 1 minute for the other levels?</li>
+    <li><b>Stadium:</b> only as the finale, or also an early bonus round so you can play it sooner?</li>
+    <li><b>Order:</b> start with step 1 and then Mesa Leap (big air) as proposed, or another level first?</li>
   </ol>
 </section>
 </main>
-<footer>Preview build: everything here is a sketch for discussion, including names, missions and numbers.</footer>
+<footer>Everything in the plan is a sketch for discussion, including names, levels and numbers.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="game.js"></script>
 </body>
