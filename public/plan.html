@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Backroad Bandits: plan and visual preview</title>
-<meta name="claude:search" content="A game plan and playable 3D preview for a cel-shaded arcade racing game starring made-up classic 4x4 trucks and pickups on rural backroads, in a portrait phone frame. Pick a truck, rev its V8, then race three rival trucks against the clock past cows, chickens, hay bales, a tractor, a jump and a UFO, denting your truck as you go. Comic-book ink outlines and speed lines; below, the design plan with rounds, roster, controls, sound, tech and milestones.">
+<meta name="claude:search" content="A game plan and playable 3D preview for a cel-shaded arcade racing game starring made-up classic 4x4 trucks and pickups, in a portrait phone frame. Eighteen levels across six rounds: farm roads, creeks, mountain climbs, savage downhills, canyon jumps with seconds of air, weather and night driving, and a stadium super-truck finale, with comic story intros and CB radio chatter. Below, the design plan with story, rounds, trucks, controls, tech and milestones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="game.css">
@@ -62,14 +62,15 @@ footer{padding:26px max(5vw,16px);color:var(--mut);font-size:14px;max-width:1000
 <div class="band stage">
   <div id="view"></div>
   <div class="side">
-    <h2>Three levels to play</h2>
+    <h2>The full game: 18 levels</h2>
     <ul>
-      <li><b>1 · Milk Run:</b> rolling farm dirt roads with five big crests, cows, chickens, hay bales, a tractor and a UFO. Halvorsen Coyote, 62 s.</li>
-      <li><b>2 · Creek Crossing:</b> bottomland mud, two creek fords and a washed-out bridge you must jump at speed. Dunmore Roamer, 68 s.</li>
-      <li><b>3 · Ridge Run:</b> steep pine ridges, cattle-guard kickers, rolling logs, boulders and elk. Granger Sidestep, 74 s.</li>
-      <li><b>Air:</b> hit a crest fast and you fly. Tilt forward or back in the air to land level, or eat an OOF.</li>
-      <li><b>Steering:</b> put your left thumb anywhere on the steering strip and slide it left or right; let go to straighten up. Right thumb works Gas, with Brake just above it.</li>
-      <li><b>In the air</b> the truck levels itself to match the ground ahead. Tilt steering is still an option in the garage.</li>
+      <li><b>Six rounds:</b> County Line farms, Bottomland creeks, High Country climbs, The Big Drop, the Badlands, and three Thunder Bowl stadium races slotted in after rounds 1, 3 and 5.</li>
+      <li><b>Story:</b> a comic intro before each level, Gran on the CB while you drive, and a line from the cast when you win or lose. You're racing Sterling Freight for the county haulage contract.</li>
+      <li><b>Big air:</b> Mesa Leap throws you across canyons for about four seconds; the camera pulls back and time slows at the top.</li>
+      <li><b>Weather and light:</b> storm fronts, fog, night with headlights, snow, a sandstorm and moonlit dunes, blending as you drive.</li>
+      <li><b>Special rules:</b> thin air on Cloud Ladder, brake fade on Gravity Check, an avalanche chasing you, river current, wind gusts, laps and walls in the stadium.</li>
+      <li><b>Steering:</b> left thumb slides on the strip; right thumb works Gas, with Brake above it. Tilt the nose in the air with ↑↓ on a keyboard, or let it level itself.</li>
+      <li><b>Unlocks:</b> pass a level to open the next, or tick <b>Unlock all levels</b> in the garage.</li>
     </ul>
     
     <p><b>Play on your phone:</b> <a href="https://classictruckrace.pages.dev" style="color:#f2b632">classictruckrace.pages.dev</a></p>
@@ -92,16 +93,16 @@ footer{padding:26px max(5vw,16px);color:var(--mut);font-size:14px;max-width:1000
 
 <section id="rounds">
   <h2>Rounds</h2>
-  <p>Six rounds, each a different region with its own terrain, light and weather: 18 road levels plus a 3-race stadium round. Each round has its own time limits. Clear a round to unlock the next; stars come from your finishing place.</p>
+  <p>Six rounds, each a different region with its own terrain, light and weather: 15 road levels plus a 3-race stadium round (18 levels in all). Each round has its own time limits. Clear a round to unlock the next; stars come from your finishing place.</p>
   <table class="stack">
     <thead><tr><th>Round</th><th>Terrain</th><th>Levels</th><th>Light and weather</th></tr></thead>
     <tbody>
-      <tr><td>1 · County Line</td><td>Rolling farm hills, dirt roads, crests</td><td>Milk Run ✔ · Late for the Fair · Beat the Rain</td><td>Morning sun, noon haze, a storm that rolls in mid-level</td></tr>
-      <tr><td>2 · Bottomland</td><td>Creeks, mud, fords, broken bridges</td><td>Creek Crossing ✔ · Flood Stage · Moonshine Mile</td><td>Post-storm grey, heavy rain, night with fog in the hollows</td></tr>
-      <tr><td>3 · High Country</td><td>Pine ridges, switchbacks, a summit climb</td><td>Ridge Run ✔ · Fog Bank · Cloud Ladder</td><td>Clear, dawn fog, climbing through cloud to a golden summit</td></tr>
-      <tr><td>4 · The Big Drop</td><td>Savagely steep downhill</td><td>Gravity Check · Avalanche Chute · Runaway</td><td>Bright day, fresh snow, dusk</td></tr>
-      <tr><td>5 · Badlands</td><td>Desert mesas, canyons, dunes, a dry lake</td><td>Mesa Leap · Dust Devil · Dry Lake by Moonlight</td><td>Hard sun, a sandstorm, moonlit night</td></tr>
-      <tr><td>6 · Thunder Bowl</td><td>Stadium dirt-and-tarmac short track with steel ramps</td><td>Heat · Last Chance · Main Event</td><td>Night under floodlights, fireworks</td></tr>
+      <tr><td>✔ 1 · County Line</td><td>Rolling farm hills, dirt roads, crests</td><td>Milk Run ✔ · Late for the Fair · Beat the Rain</td><td>Morning sun, noon haze, a storm that rolls in mid-level</td></tr>
+      <tr><td>✔ 2 · Bottomland</td><td>Creeks, mud, fords, broken bridges</td><td>Creek Crossing ✔ · Flood Stage · Moonshine Mile</td><td>Post-storm grey, heavy rain, night with fog in the hollows</td></tr>
+      <tr><td>✔ 3 · High Country</td><td>Pine ridges, switchbacks, a summit climb</td><td>Ridge Run ✔ · Fog Bank · Cloud Ladder</td><td>Clear, dawn fog, climbing through cloud to a golden summit</td></tr>
+      <tr><td>✔ 4 · The Big Drop</td><td>Savagely steep downhill</td><td>Gravity Check · Avalanche Chute · Runaway</td><td>Bright day, fresh snow, dusk</td></tr>
+      <tr><td>✔ 5 · Badlands</td><td>Desert mesas, canyons, dunes, a dry lake</td><td>Mesa Leap · Dust Devil · Dry Lake by Moonlight</td><td>Hard sun, a sandstorm, moonlit night</td></tr>
+      <tr><td>✔ 6 · Thunder Bowl</td><td>Stadium dirt-and-tarmac short track with steel ramps</td><td>Heat · Last Chance · Main Event</td><td>Night under floodlights, fireworks</td></tr>
     </tbody>
   </table>
   <p class="note">✔ = already playable.</p>
@@ -211,12 +212,12 @@ footer{padding:26px max(5vw,16px);color:var(--mut);font-size:14px;max-width:1000
     <thead><tr><th>Step</th><th>What you get</th><th>Done when</th></tr></thead>
     <tbody>
       <tr><td>✔ 0 · Feel</td><td>Three levels, handling, rivals, damage, V8, thumb steering</td><td>Done</td></tr>
-      <tr><td>1 · Road engine 2.0</td><td>New path-based roads, chunked terrain, level files; the three current levels ported</td><td>The current levels play the same, plus a test hairpin</td></tr>
-      <tr><td>2 · Big air</td><td>Jump system and <b>Mesa Leap</b></td><td>3-second jumps that feel great on your phone</td></tr>
-      <tr><td>3 · Weather and light</td><td>Rain, fog, snow, dust, night, headlights; <b>Beat the Rain</b> and <b>Moonshine Mile</b></td><td>Each looks and drives different</td></tr>
-      <tr><td>4 · Up and down</td><td><b>Cloud Ladder</b> (thin air) and <b>Gravity Check</b> (brake fade)</td><td>The climb and the descent are both playable</td></tr>
-      <tr><td>5 · Thunder Bowl</td><td>Laps, stadium, crowd, floodlights, stadium-spec trucks</td><td>The three stadium races are playable</td></tr>
-      <tr><td>6 · Story and the rest</td><td>Comic intros, CB radio, remaining levels, new trucks, difficulty pass</td><td>The campaign can be finished</td></tr>
+      <tr><td>✔ 1 · Road engine 2.0</td><td>New path-based roads, chunked terrain, level files; the three current levels ported</td><td>The current levels play the same, plus a test hairpin</td></tr>
+      <tr><td>✔ 2 · Big air</td><td>Jump system and <b>Mesa Leap</b></td><td>3-second jumps that feel great on your phone</td></tr>
+      <tr><td>✔ 3 · Weather and light</td><td>Rain, fog, snow, dust, night, headlights; <b>Beat the Rain</b> and <b>Moonshine Mile</b></td><td>Each looks and drives different</td></tr>
+      <tr><td>✔ 4 · Up and down</td><td><b>Cloud Ladder</b> (thin air) and <b>Gravity Check</b> (brake fade)</td><td>The climb and the descent are both playable</td></tr>
+      <tr><td>✔ 5 · Thunder Bowl</td><td>Laps, stadium, crowd, floodlights, stadium-spec trucks</td><td>The three stadium races are playable</td></tr>
+      <tr><td>✔ 6 · Story and the rest</td><td>Comic intros, CB radio, remaining levels, new trucks, difficulty pass</td><td>The campaign can be finished</td></tr>
     </tbody>
   </table>
 </section>
@@ -224,7 +225,7 @@ footer{padding:26px max(5vw,16px);color:var(--mut);font-size:14px;max-width:1000
 <section id="questions">
   <h2>Questions</h2>
   <ol>
-    <li><b>Size:</b> 18 road levels plus the 3-race stadium round: about right, or fewer and bigger?</li>
+    <li><b>Size:</b> 15 road levels plus the 3-race stadium round, 18 in all: about right, or fewer and bigger?</li>
     <li><b>Story tone:</b> light comedy (Gran, the pie, the "cough syrup") as sketched, or more serious?</li>
     <li><b>Cloud Ladder length:</b> about 3 minutes, against roughly 1 minute for the other levels?</li>
     <li><b>Stadium:</b> only as the finale, or also an early bonus round so you can play it sooner?</li>
@@ -234,6 +235,7 @@ footer{padding:26px max(5vw,16px);color:var(--mut);font-size:14px;max-width:1000
 </main>
 <footer>Everything in the plan is a sketch for discussion, including names, levels and numbers.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="levels.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

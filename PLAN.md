@@ -9,12 +9,12 @@ Gran Halvorsen runs the last independent haulage yard in Cutbank County. You are
 - The rivals are Sterling's named drivers and get meaner as the story goes on.
 - Finale: the Thunder Bowl stadium show, you against Royce for the contract.
 
-## Rounds (18 road levels + 3 stadium races)
+## Rounds (15 road levels + 3 stadium races, 18 in all)
 | Round | Terrain | Levels | Light and weather |
 |---|---|---|---|
-| 1 · County Line | Rolling farm hills | Milk Run ✔ · Late for the Fair · Beat the Rain | Morning, noon haze, storm arriving mid-level |
-| 2 · Bottomland | Creeks, mud, broken bridges | Creek Crossing ✔ · Flood Stage · Moonshine Mile | Grey, heavy rain, foggy night |
-| 3 · High Country | Ridges, switchbacks, summit climb | Ridge Run ✔ · Fog Bank · Cloud Ladder | Clear, dawn fog, through cloud to a golden summit |
+| 1 · County Line | Rolling farm hills | Milk Run · Late for the Fair · Beat the Rain | Morning, noon haze, storm arriving mid-level |
+| 2 · Bottomland | Creeks, mud, broken bridges | Creek Crossing · Flood Stage · Moonshine Mile | Grey, heavy rain, foggy night |
+| 3 · High Country | Ridges, switchbacks, summit climb | Ridge Run · Fog Bank · Cloud Ladder | Clear, dawn fog, through cloud to a golden summit |
 | 4 · The Big Drop | Savage downhill | Gravity Check · Avalanche Chute · Runaway | Bright day, snow, dusk |
 | 5 · Badlands | Mesas, canyons, dunes, dry lake | Mesa Leap · Dust Devil · Dry Lake by Moonlight | Hard sun, sandstorm, moonlit night |
 | 6 · Thunder Bowl | Stadium short track, steel ramps | Heat · Last Chance · Main Event | Floodlights, fireworks |
@@ -47,7 +47,8 @@ Grip roughly doubled, speed-sensitive steering, short steering lag, no spin in t
 - Same platform: phone browser, three.js r128, Cloudflare Pages from this repo.
 
 ## Milestones
-0. ✔ Feel: three levels, handling, rivals, damage, V8, thumb steering.
+All built and live. Level data lives in `public/levels.js`; the engine is `public/game.js`. Time limits were set from an autopilot run on every level (about 15% slower than the bot's time).
+0. Feel: three levels, handling, rivals, damage, V8, thumb steering.
 1. Road engine 2.0 with the current levels ported, plus a test hairpin.
 2. Big air: jump system and Mesa Leap.
 3. Weather and light: Beat the Rain and Moonshine Mile.
@@ -56,7 +57,7 @@ Grip roughly doubled, speed-sensitive steering, short steering lag, no spin in t
 6. Story layer, remaining levels, new trucks, difficulty pass.
 
 ## Open questions
-1. 18 road levels plus 3 stadium races: right size?
+1. 15 road levels plus 3 stadium races (18 in all): right size?
 2. Light comedy tone as sketched?
 3. Cloud Ladder about 3 minutes?
 4. Stadium only as finale, or also an early bonus?
