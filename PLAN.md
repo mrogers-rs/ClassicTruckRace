@@ -2,17 +2,20 @@
 
 A cel-shaded arcade racer with sloppy, loud, quick classic 4x4s, racing the clock on rural backroads where anything can wander into the road.
 
-The playable look-and-feel preview is `preview/index.html`. Open it in a browser; it loads three.js from cdnjs.
+Files: `index.html` is the full-screen portrait game for phones (tilt works there over https). `plan.html` is the plan with the game embedded. Both load `game.js` and `game.css`, plus three.js r128 from cdnjs.
 
 ## Pillars
-- **Sloppy and loud:** soft springs, big body roll, tails that step out, hard launches, a growling exhaust with backfire pops.
+- **Loose and powerful:** low grip, huge torque, soft springs; the tail steps out under throttle.
+- **Loud:** modelled cross-plane V8 (uneven firing pulses, lumpy idle, shift barks, backfire pops).
 - **Cartoon garage look:** three-step cel shading, thick ink outlines, comic shouts and speed lines, a sunny 1970s palette.
 - **The road is alive:** scripted and random hazards on every route.
 - **Beat the clock:** short point-to-point time trials.
 
 ## Structure
-- Missions are grouped into rounds of four. Each mission features one truck, one route and a fixed time limit; checkpoints add a few seconds back.
-- Clearing every mission in a round unlocks the next. Time to spare earns up to three stars, which unlock paint and bonus trucks.
+- Missions are grouped into rounds of four. Each mission features one truck and one route. Each round sets its own time limit (draft: 55 / 70 / 80 / 75 s).
+- Three rival trucks race each mission; you start last. Beat the limit to pass; place earns stars (1st = 3, 2nd = 2, else 1).
+- Damage is cosmetic only: dents, smashed lights, flapping hood, sagging bumpers, cracked glass, smoking engine.
+- Portrait orientation.
 
 | Round | Setting | Missions | Signature chaos |
 |---|---|---|---|
@@ -53,10 +56,11 @@ The playable look-and-feel preview is `preview/index.html`. Open it in a browser
 4. **Rounds 2–4:** night driving, bonus trucks, paint shop.
 5. **Polish:** menus, settings, tutorial, installable app.
 
+## Decisions so far
+- Time limits vary by round. Portrait. Rivals on the road. Cosmetic damage. Looser, more powerful handling. Realistic V8 rumble.
+
 ## Open questions
-1. Is the time limit per mission, or one clock across the whole round?
-2. Landscape or portrait?
-3. Pure time trials, or AI rivals too?
-4. Cosmetic damage only, or damage that affects handling?
-5. Handling feel after trying the preview: more slide, less, or right?
-6. Keep the working title?
+1. Is the slide loose enough? Is 22 degrees of tilt for full lock right?
+2. Three rivals, polite or aggressive?
+3. Stars by place or by time left?
+4. Keep the working title?
