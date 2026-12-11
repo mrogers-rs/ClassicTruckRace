@@ -22,10 +22,10 @@ const $=s=>view.querySelector(s);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sm=t=>t*t*(3-2*t);
 const DEG=Math.PI/180,G=26,RW=7;
 const TRUCKS=[
- {name:"Halvorsen Coyote '68",type:'suv',L:3.9,wb:2.3,r:0.5,c1:0xe8742e,c2:0xf4f1e8,c3:0xf4f1e8,hub:0xf4f1e8,spare:1,acc:17,top:44,grip:1.9,steer:2.6,st:[10,6,2,8]},
- {name:"Dunmore Roamer '74",type:'suv',L:4.7,wb:2.8,r:0.53,c1:0x2a9aa0,c2:0xf4f1e8,c3:0x14484c,hub:0xd5dade,acc:15.5,top:50,grip:1.65,steer:2.1,st:[8,10,2,10]},
- {name:"Granger Sidestep '79",type:'pickup',step:1,L:5.1,wb:3.1,r:0.47,c1:0xc8322b,c2:0xf2e6c8,c3:0xf2e6c8,hub:0xf2e6c8,acc:16,top:48,grip:1.45,steer:2.3,st:[9,8,1,9]},
- {name:"Stallworth Haymaker '61",type:'pickup',L:4.9,wb:3.0,r:0.45,c1:0xe8b632,c2:0x1d1b18,c3:0x1d1b18,hub:0xd23a2a,cf:0x1d1b18,acc:14,top:45,grip:2.2,steer:1.9,st:[7,7,4,8]}];
+ {name:"Halvorsen Coyote '68",type:'suv',L:3.9,wb:2.3,r:0.5,c1:0xe8742e,c2:0xf4f1e8,c3:0xf4f1e8,hub:0xf4f1e8,spare:1,acc:17,top:44,grip:3.6,steer:2.6,st:[10,6,2,8]},
+ {name:"Dunmore Roamer '74",type:'suv',L:4.7,wb:2.8,r:0.53,c1:0x2a9aa0,c2:0xf4f1e8,c3:0x14484c,hub:0xd5dade,acc:15.5,top:50,grip:3.2,steer:2.2,st:[8,10,2,10]},
+ {name:"Granger Sidestep '79",type:'pickup',step:1,L:5.1,wb:3.1,r:0.47,c1:0xc8322b,c2:0xf2e6c8,c3:0xf2e6c8,hub:0xf2e6c8,acc:16,top:48,grip:3.0,steer:2.4,st:[9,8,1,9]},
+ {name:"Stallworth Haymaker '61",type:'pickup',L:4.9,wb:3.0,r:0.45,c1:0xe8b632,c2:0x1d1b18,c3:0x1d1b18,hub:0xd23a2a,cf:0x1d1b18,acc:14,top:45,grip:3.9,steer:2.0,st:[7,7,4,8]}];
 /* crest: [z, height, rise length, fall length]; creek: [z, depth, width]; gap: [z, half width]; mud: [z, length] */
 const LEVELS=[
  {name:'Milk Run',area:'County Line',desc:'Rolling farm roads, wandering cows and five big crests. Get the milk to the co-op.',truck:0,limit:62,len:1500,seed:11,
@@ -283,7 +283,7 @@ const cp=new THREE.Vector3(),look=new THREE.Vector3();
 const RIV=[];
 const racers=()=>[tk,...RIV];
 const lead=()=>Math.max(tk.z||0,...RIV.map(r=>r.z));
-function place0(o,z,lane){o.z=z;o.x=rx(z)+lane;o.h=Math.atan2(rd(z),1);o.y=rH(z);o.gh0=o.y;o.vy=0;o.air=0;o.pg=0;o.rz=0}
+function place0(o,z,lane){o.z=z;o.x=rx(z)+lane;o.h=Math.atan2(rd(z),1);o.y=rH(z);o.gh0=o.y;o.vy=0;o.air=0;o.pg=0;o.rz=0;o.dv=0;o.dvv=0}
 function reset(){Object.assign(tk,{vx:0,vz:0,w:0,roll:0,rv:0,pitch:0,pv:0,fw:0,lt:0,aL:0,resp:0});place0(tk,8,-3.2);HZ.forEach(h=>{h.cd=0;h.reset()});hits=0;gear=0;finPlace=0;said={}}
 function spawn(){dropTruck(truck);truck=buildTruck(spec);scene.add(truck.root);
  RIV.forEach(r=>dropTruck(r.T));RIV.length=0;const grid=[[18,-3.2],[18,3.2],[8,3.2]];
@@ -325,8 +325,8 @@ function phys(dt){
   fw+=a*dt;if(fw<-11)fw=-11;if(!g&&!b&&Math.abs(fw)<0.5)fw=0;tk.aL=a;
   const pw=g*clamp(fw/16,0,1);
   const sf=clamp(fw/6,-1,1)/(1+Math.abs(fw)/45),tgt=-s*S.steer*sf*(1+0.5*l)*(1+0.2*pw);
-  tk.w+=(tgt-tk.w)*Math.min(1,5.5*dt);
-  const gr=S.grip*(off?0.75:1)*(zn==='mud'?0.55:1)*(1-0.3*Math.max(l,0)+0.35*Math.max(-l,0))*(1-0.2*pw)*(b&&fw>8?0.6:1);
+  tk.w+=(tgt-tk.w)*Math.min(1,9*dt);
+  const gr=S.grip*(off?0.75:1)*(zn==='mud'?0.55:1)*(1-0.3*Math.max(l,0)+0.35*Math.max(-l,0))*(1-0.08*pw)*(b&&fw>8?0.75:1);
   lt*=Math.exp(-gr*dt);fw-=Math.sign(fw)*Math.min(Math.abs(fw),Math.abs(lt)*0.1*dt);
  }else{tk.w*=Math.exp(-dt);tk.pg+=(l*2.4+0.12)*dt;tk.aL=0;
   if(airAssist){const la=clamp(fw*0.35,4,14),ax=tk.x+f0*la,az=tk.z+f1*la,tg=Math.atan2(H(ax-f0*1.6,az-f1*1.6)-H(ax+f0*1.6,az+f1*1.6),3.2);tk.pg+=(tg-tk.pg)*Math.min(1,2.4*dt)}}
@@ -339,8 +339,10 @@ function phys(dt){
  if(L.gap&&Math.abs(tk.z-L.gap[0])<L.gap[1]+0.5&&tk.y<rH(L.gap[0]-L.gap[1]-2)-2.6&&mode==='drive'){pop('SPLASH!');for(let k=0;k<10;k++)puff(0xd8f1f6,2.4,V.set(tk.x,tk.y+1,tk.z),0,0,0.9,5);bang(300,0.5,1.4);tk.resp=1.1;return off}
  const dx=tk.x-rx(tk.z);if(Math.abs(dx)>60){tk.x=rx(tk.z)+Math.sign(dx)*60;tk.vx*=-0.3}
  if(tk.z<-60){tk.z=-60;tk.vz=Math.abs(tk.vz)*0.3}
- const rT=clamp(tk.w*fw*0.012,-0.26,0.26);tk.rv+=((rT-tk.roll)*34-tk.rv*2.8)*dt;tk.roll+=tk.rv*dt;
- const pT=clamp(-tk.aL*0.014+l*0.035,-0.18,0.15);tk.pv+=((pT-tk.pitch)*30-tk.pv*3)*dt;tk.pitch+=tk.pv*dt;
+ const rT=clamp(tk.w*fw*0.02,-0.34,0.34);tk.rv+=((rT-tk.roll)*30-tk.rv*1.9)*dt;tk.roll+=tk.rv*dt;
+ const pT=clamp(-tk.aL*0.02+l*0.035,-0.22,0.18);tk.pv+=((pT-tk.pitch)*28-tk.pv*2.2)*dt;
+ /* looks loose, drives tight: the body swings its tail out on its own spring, physics ignore it */
+ const dT=onG?clamp(tk.w*clamp(fw/14,0,1)*0.24+tk.lt*0.05+(g&&gear===0&&fw<14&&fw>1?Math.sin(clock*9)*0.06:0),-0.45,0.45):tk.dv*0.6;tk.dvv=(tk.dvv||0)+((dT-(tk.dv||0))*24-(tk.dvv||0)*3)*dt;tk.dv=(tk.dv||0)+tk.dvv*dt;tk.pitch+=tk.pv*dt;
  if(mode==='drive')for(const h of HZ){h.cd-=dt;if(h.r&&h.cd<=0&&near(h,h.g.position.y)&&hdist(h,tk)<h.r+1.3)hit(h)}
  return off;
 }
@@ -406,22 +408,22 @@ function frame(dt){
  if(mode==='count'){cnt-=dt;const c=Math.ceil(cnt-0.2);if(c!==lastCnt&&c>=0){lastCnt=c;pop(c>0?String(c):'GO!');bang(c>0?600:900,0.12,0.8)}if(cnt<=0.2){setMode('drive');if(tiltOn)p0=tilt.p}}
  if(mode==='drive'){tLeft-=dt;place=1+RIV.filter(r=>r.z>tk.z).length;if(tk.z>=L.len){finPlace=place;end(true)}else if(tLeft<=0){tLeft=0;end(false)}}
  const fw=tk.fw||0,t=truck;t.root.visible=!(tk.resp>0);
- t.root.position.set(tk.x,tk.y,tk.z);t.root.rotation.set(tk.pg,tk.h,tk.rz);
+ t.root.position.set(tk.x,tk.y,tk.z);t.root.rotation.set(tk.pg,tk.h+(tk.dv||0),tk.rz);
  t.body.rotation.z=tk.roll;t.body.rotation.x=tk.pitch;
  t.body.position.y=off&&tk.air===0?Math.sin(clock*23)*0.05*Math.min(1,Math.abs(fw)/10):0;
  t.ant.rotation.z=-tk.roll*3-tk.rv*0.15;t.ant.rotation.x=tk.pitch*3;
- t.wheels.forEach(w=>{w.sp.rotation.x+=(w.front?fw:(ctl.g&&gear===0&&fw<14&&tk.air===0?fw+12:fw))/spec.r*dt;if(w.front)w.st.rotation.y=-ctl.s*0.5});
+ t.wheels.forEach(w=>{w.sp.rotation.x+=(w.front?fw:(ctl.g&&gear===0&&fw<14&&tk.air===0?fw+12:fw))/spec.r*dt;if(w.front)w.st.rotation.y=clamp(-ctl.s*0.5-(tk.dv||0)*1.1,-0.6,0.6)});
  if(t.open)t.hood.rotation.x=-(0.55+0.3*Math.sin(clock*17)*clamp(Math.abs(fw)/25,0,1));
  shadowAt(t,tk.x,tk.z,tk.h,tk.y);
  const air=tk.air>0.05,load=mode==='garage'?(btn.rev||key.gas?1:0):ctl.g*(shiftT>0?0.15:1);
  const rp=drivetrain(dt,fw,ctl.g,air);
  if(AC){VP.set(rp,load,1);let nd=1e9,nr=null;for(const r of RIV){const d=Math.hypot(r.x-tk.x,r.z-tk.z);if(d<nd){nd=d;nr=r}}
   VR.set(nr?900+clamp(nr.v/nr.s.top,0,1)*4200+Math.sin(clock*0.7)*300:800,nr&&nr.v>1?0.8:0.1,mode==='garage'?0.25:1/(1+nd/14));
-  SQ.gain.setTargetAtTime(clamp((Math.abs(tk.lt)-2.5)/9,0,0.45)+(ctl.g&&gear===0&&fw<12&&fw>1&&!air?0.25:0),AC.currentTime,0.05)}
+  SQ.gain.setTargetAtTime(clamp((Math.abs(tk.dv||0)-0.1)*1.6+(Math.abs(tk.lt)-2.5)/9,0,0.45)+(ctl.g&&gear===0&&fw<12&&fw>1&&!air?0.25:0),AC.currentTime,0.05)}
  if(prevG&&!ctl.g&&fw>16){puff(0xff7a22,1.5,t.pipe,tk.vx*0.7,tk.vz*0.7,0.3);bang(900,0.09,1.2);setTimeout(()=>bang(1100,0.07,0.9),110)}prevG=ctl.g;
  const sp=Math.abs(fw);
  if(Math.random()<dt*(load?14:4))puff(0xe9e6df,1.2,t.pipe,tk.vx*0.7,tk.vz*0.7,0.75/(1+sp/6));
- const slide=Math.abs(tk.lt)>4||(ctl.g&&gear===0&&fw<14&&fw>0.5);
+ const slide=Math.abs(tk.lt)>3||Math.abs(tk.dv||0)>0.15||(ctl.g&&gear===0&&fw<14&&fw>0.5);
  if(slide&&tk.air===0&&Math.random()<dt*30){const w=t.wheels[Math.random()<.5?1:3];puff(L.col.road,1.4,w.st,tk.vx*0.55,tk.vz*0.55,0.6)}
  if(t.dm.all>2.4&&Math.random()<dt*6)puff(0x4a4540,1.6,t.hoodPt,tk.vx*0.8,tk.vz*0.8,0.7);
  PUFF.forEach(p=>{if(!p.m.visible)return;p.t+=dt;const k=p.t/p.life;if(k>=1){p.m.visible=false;return}const dc=p.m.position.distanceTo(cam.position);p.m.scale.setScalar((Math.sin(k*Math.PI)*p.size+0.15)*clamp((dc-2)/6,0,1));p.m.position.x+=p.v[0]*dt;p.m.position.y+=p.v[1]*dt;p.m.position.z+=p.v[2]*dt});
