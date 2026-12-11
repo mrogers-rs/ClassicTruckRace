@@ -22,10 +22,10 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const DEG=Math.PI/180;
 const ROUND={n:1,name:'County Line',limit:55};
 const TRUCKS=[
- {name:"Halvorsen Coyote '68",tag:'Short half-cab. Light, twitchy, hops everything.',mis:'Milk Run',type:'suv',L:3.9,wb:2.3,r:0.5,c1:0xe8742e,c2:0xf4f1e8,c3:0xf4f1e8,hub:0xf4f1e8,spare:1,acc:17,top:44,grip:1.35,steer:2.6,st:[10,6,2,8]},
- {name:"Dunmore Roamer '74",tag:'Full-size big-block brute. Wallows, then flies.',mis:'Feed Store Dash',type:'suv',L:4.7,wb:2.8,r:0.53,c1:0x2a9aa0,c2:0xf4f1e8,c3:0x14484c,hub:0xd5dade,acc:15.5,top:50,grip:1.15,steer:2.1,st:[8,10,2,10]},
- {name:"Granger Sidestep '79",tag:'Square-body stepside. Empty bed, loose tail.',mis:'Late for the Fair',type:'pickup',step:1,L:5.1,wb:3.1,r:0.47,c1:0xc8322b,c2:0xf2e6c8,c3:0xf2e6c8,hub:0xf2e6c8,acc:16,top:48,grip:1.0,steer:2.3,st:[9,8,1,9]},
- {name:"Stallworth Haymaker '61",tag:'Old farm hauler. Torque for days, a bit of bite.',mis:'Beat the Rain',type:'pickup',L:4.9,wb:3.0,r:0.45,c1:0xe8b632,c2:0x1d1b18,c3:0x1d1b18,hub:0xd23a2a,cf:0x1d1b18,acc:14,top:45,grip:1.6,steer:1.9,st:[7,7,4,8]}];
+ {name:"Halvorsen Coyote '68",tag:'Short half-cab. Light, twitchy, hops everything.',mis:'Milk Run',type:'suv',L:3.9,wb:2.3,r:0.5,c1:0xe8742e,c2:0xf4f1e8,c3:0xf4f1e8,hub:0xf4f1e8,spare:1,acc:17,top:44,grip:1.9,steer:2.6,st:[10,6,2,8]},
+ {name:"Dunmore Roamer '74",tag:'Full-size big-block brute. Wallows, then flies.',mis:'Feed Store Dash',type:'suv',L:4.7,wb:2.8,r:0.53,c1:0x2a9aa0,c2:0xf4f1e8,c3:0x14484c,hub:0xd5dade,acc:15.5,top:50,grip:1.65,steer:2.1,st:[8,10,2,10]},
+ {name:"Granger Sidestep '79",tag:'Square-body stepside. Empty bed, loose tail.',mis:'Late for the Fair',type:'pickup',step:1,L:5.1,wb:3.1,r:0.47,c1:0xc8322b,c2:0xf2e6c8,c3:0xf2e6c8,hub:0xf2e6c8,acc:16,top:48,grip:1.45,steer:2.3,st:[9,8,1,9]},
+ {name:"Stallworth Haymaker '61",tag:'Old farm hauler. Torque for days, a bit of bite.',mis:'Beat the Rain',type:'pickup',L:4.9,wb:3.0,r:0.45,c1:0xe8b632,c2:0x1d1b18,c3:0x1d1b18,hub:0xd23a2a,cf:0x1d1b18,acc:14,top:45,grip:2.2,steer:1.9,st:[7,7,4,8]}];
 const SL=['Power','Top speed','Grip','Rumble'];
 let sel=0;
 function card(){const t=TRUCKS[sel];$('#tname').textContent=t.name;$('#ttag').textContent=t.tag;$('#tstats').innerHTML=t.st.map((v,k)=>`<div class="st">${SL[k]}<i><b style="width:${v*10}%"></b></i></div>`).join('')}
@@ -253,9 +253,9 @@ function phys(dt){
   a-=fw*(off?0.5:0.035)+(g||b?0:Math.sign(fw)*1.0);
   fw+=a*dt;if(fw<-11)fw=-11;if(!g&&!b&&Math.abs(fw)<0.5)fw=0;tk.aL=a;
   const pw=g*clamp(fw/16,0,1);
-  const sf=clamp(fw/6,-1,1)/(1+Math.abs(fw)/45),tgt=-s*S.steer*sf*(1+0.5*l)*(1+0.35*pw);
-  tk.w+=(tgt-tk.w)*Math.min(1,4*dt);
-  const gr=S.grip*(off?0.75:1)*(1-0.45*Math.max(l,0)+0.35*Math.max(-l,0))*(1-0.35*pw)*(b&&fw>8?0.6:1);
+  const sf=clamp(fw/6,-1,1)/(1+Math.abs(fw)/45),tgt=-s*S.steer*sf*(1+0.5*l)*(1+0.2*pw);
+  tk.w+=(tgt-tk.w)*Math.min(1,5.5*dt);
+  const gr=S.grip*(off?0.75:1)*(1-0.3*Math.max(l,0)+0.35*Math.max(-l,0))*(1-0.2*pw)*(b&&fw>8?0.6:1);
   lt*=Math.exp(-gr*dt);fw-=Math.sign(fw)*Math.min(Math.abs(fw),Math.abs(lt)*0.1*dt);
   if(tk.ap)tk.ap*=Math.exp(-8*dt);
  }else{tk.w*=Math.exp(-dt);tk.ap+=l*2.4*dt;tk.aL=0}
