@@ -2,7 +2,7 @@
 
 A cel-shaded arcade racer with sloppy, loud, quick classic 4x4s, racing the clock on rural backroads where anything can wander into the road.
 
-Files: `index.html` is the full-screen portrait game for phones (tilt works there over https). `plan.html` is the plan with the game embedded. Both load `game.js` and `game.css`, plus three.js r128 from cdnjs.
+Files (in `public/`, published by Cloudflare Pages from `main`): `index.html` is the full-screen portrait game for phones (tilt works there over https). `plan.html` is the plan with the game embedded. Both load `game.js` and `game.css`, plus three.js r128 from cdnjs.
 
 ## Pillars
 - **Loose and powerful:** low grip, huge torque, soft springs; the tail steps out under throttle.
