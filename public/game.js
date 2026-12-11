@@ -229,7 +229,7 @@ function ground(){const{gx,gz,C,GW,GH,hY,nd,ni}=GR,step=2,CS=64;const col=L.col,
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();
   const nm=g.attributes.normal,cols=new Float32Array(P.length);
   for(let q=0;q<P.length/3;q++){const x=P[q*3],y=P[q*3+1],z=P[q*3+2],[d,ri]=nearRoad(x,z);let c=col.grass;
-   if(ri>=0&&RD.GP[ri]===2)c=col.rock;else if(d<RW+3.5)c=col.verge;else if(col.fields&&d>26){const cx=Math.floor((x+4000)/78),cz=Math.floor((z+4000)/96),k=Math.abs(Math.floor(hash(cx,cz,3)*1000))%col.fields.length;c=col.fields[k]}
+   if(L.stadium)c=d<RW+3.5?col.verge:0x3a3530;else if(ri>=0&&RD.GP[ri]===2)c=col.rock;else if(d<RW+3.5)c=col.verge;else if(col.fields&&d>26){const cx=Math.floor((x+4000)/78),cz=Math.floor((z+4000)/96),k=Math.abs(Math.floor(hash(cx,cz,3)*1000))%col.fields.length;c=col.fields[k]}
    else if(col.sand&&d>14)c=hash(Math.floor(x/30),Math.floor(z/30),5)>0.2?col.rock:col.sand;
    if(nm.getY(q)<0.86)c=col.rock;if(L.snowline!=null&&y>L.snowline+hash(x,z,7)*30&&d>RW+2)c=col.snow||0xf2f4f6;
    C3.setHex(c).multiplyScalar(0.95+hash(x,z,1)*0.08);cols[q*3]=C3.r;cols[q*3+1]=C3.g;cols[q*3+2]=C3.b}
@@ -265,7 +265,7 @@ function buildWorld(){
  if(L.cactus){const cb=inst(new THREE.CylinderGeometry(0.42,0.5,4.6,8),0x4f8a3a,L.cactus,1),ca=inst(new THREE.CylinderGeometry(0.3,0.3,1.8,8),0x4f8a3a,L.cactus*2,1);
   for(let k=0;k<L.cactus;k++){const s=-60+rnd()*(RD.len+200),sd=rnd()<.5?-1:1,off=13+rnd()*rnd()*150,[x,z]=at(s,sd*off);if(nearRoad(x,z)[0]<RW+4||gapAt(s))continue;const y=H(x,z),sc=0.7+rnd()*0.7;put(cb,x,y+2.2*sc,z,0,[sc,sc,sc]);for(const e of[-1,1])if(rnd()<0.7)put(ca,x+e*0.8*sc,y+(2.4+rnd())*sc,z,0,[sc,sc,sc])}fin(cb,ca)}
  // distant hills and clouds
- for(let k=0;k<16;k++){const s=-200+k*(RD.len+400)/16,sd=k%2?-1:1,[x,z,p]=at(s,sd*(320+rnd()*200)),r=90+rnd()*90,hc=L.kind==='desert'?[0xc98a5a,0xb8734a,0xd9a06a][k%3]:L.kind==='snow'?[0xe9eef2,0xdfe6ec,0xf2f4f6][k%3]:[0x7fa64a,0x93b552,0x6c9442][k%3];const h=ball(world,r,hc,x,p.y+(L.land||0)*0.4-10,z,1,2);h.scale.y=L.kind==='mountain'||L.kind==='pine'?0.7:0.4}
+ if(!L.stadium)for(let k=0;k<16;k++){const s=-200+k*(RD.len+400)/16,sd=k%2?-1:1,[x,z,p]=at(s,sd*(320+rnd()*200)),r=90+rnd()*90,hc=L.kind==='desert'?[0xc98a5a,0xb8734a,0xd9a06a][k%3]:L.kind==='snow'?[0xe9eef2,0xdfe6ec,0xf2f4f6][k%3]:[0x7fa64a,0x93b552,0x6c9442][k%3];const h=ball(world,r,hc,x,p.y+(L.land||0)*0.4-10,z,1,2);h.scale.y=L.kind==='mountain'||L.kind==='pine'?0.7:0.4}
  const CMt=new THREE.MeshToonMaterial({color:0xffffff,gradientMap:gm,fog:false}),CI=new THREE.MeshBasicMaterial({color:0x16130f,side:THREE.BackSide,fog:false});
  if(!L.stadium)for(let k=0;k<18;k++){const g3=new THREE.Group(),n=3+(k%3);for(let j=0;j<n;j++){const r=7+rnd()*6,geo=new THREE.IcosahedronGeometry(r,1),m=new THREE.Mesh(geo,CMt);m.position.set(j*9-n*4,rnd()*4,rnd()*6);const o=new THREE.Mesh(geo,CI);o.scale.setScalar(1.05);m.add(o);g3.add(m)}g3.scale.y=0.6;const[x,z,p]=at(-150+k*(RD.len+300)/18,(k%2?-1:1)*(90+rnd()*300));g3.position.set(x,Math.max(RD.ymax,p.y)+95+rnd()*45,z);world.add(g3)}
  // a sea of clouds below the summit
@@ -666,7 +666,7 @@ function frame(dt){
  const sp=Math.abs(fw);
  if(Math.random()<dt*(load?14:4))puff(0xe9e6df,1.2,t.pipe,tk.vx*0.7,tk.vz*0.7,0.75/(1+sp/6));
  const slide=Math.abs(tk.lt)>3||Math.abs(tk.dv||0)>0.15||(ctl.g&&gear===0&&fw<14&&fw>0.5);
- if(slide&&tk.air===0&&Math.random()<dt*30){const w=t.wheels[Math.random()<.5?1:3];puff(L.snow?0xffffff:L.col.road,1.4,w.st,tk.vx*0.55,tk.vz*0.55,0.6)}
+ if(slide&&tk.air===0&&Math.random()<dt*14){const w=t.wheels[Math.random()<.5?1:3];puff(L.snow?0xffffff:L.col.road,0.8,w.st,tk.vx*0.55,tk.vz*0.55,0.6)}
  if(W.rain>0.5&&tk.air===0&&sp>10&&Math.random()<dt*20){const w=t.wheels[Math.random()<.5?1:3];puff(0xd8e6ee,1.1,w.st,tk.vx*0.5,tk.vz*0.5,0.4,1.6)}
  if(t.dm.all>2.4&&Math.random()<dt*6)puff(0x4a4540,1.6,t.hoodPt,tk.vx*0.8,tk.vz*0.8,0.7);
  PUFF.forEach(p=>{if(!p.m.visible)return;p.t+=dt;const k=p.t/p.life;if(k>=1){p.m.visible=false;return}const dc=p.m.position.distanceTo(cam.position);p.m.scale.setScalar((Math.sin(k*Math.PI)*p.size+0.15)*clamp((dc-2)/6,0,1));p.m.position.x+=p.v[0]*dt;p.m.position.y+=p.v[1]*dt;p.m.position.z+=p.v[2]*dt});
