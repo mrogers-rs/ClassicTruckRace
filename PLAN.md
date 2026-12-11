@@ -60,6 +60,9 @@ Files (in `public/`, published by Cloudflare Pages from `main`): `index.html` is
 - Three playable levels on hilly dirt roads where crests launch you: 1 Milk Run (County Line, Coyote, 62 s), 2 Creek Crossing (Bottomland: mud, fords, bridge-out jump, Roamer, 68 s), 3 Ridge Run (pine ridges, logs, boulders, elk, cattle guards, Sidestep, 74 s).
 - Stars per level are saved on the device. Air control with forward/back tilt; bad landings cost time.
 
+## Controls (changed)
+- Tilt steering was too hard. Default is now a thumb slide strip (left thumb, floating centre where you touch down) with Gas and Brake stacked under the right thumb. Trucks auto-level in the air. Tilt remains an opt-in checkbox in the garage.
+
 ## Decisions so far
 - Time limits vary by round. Portrait. Rivals on the road. Cosmetic damage. Looser, more powerful handling. Realistic V8 rumble. Dirt roads and very hilly terrain with lots of air.
 

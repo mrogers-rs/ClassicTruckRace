@@ -8,13 +8,13 @@ view.insertAdjacentHTML('beforeend',`
 <div class="hud"><div class="chip" id="mis">Garage</div><div class="tools"><button class="tb" id="mute" aria-pressed="false">Sound on</button><button class="tb drv" id="back">Garage</button></div></div>
 <div class="tbox drv"><div id="timer" class="out">0.0</div><div class="bar"><i id="prog"></i></div><div id="place" class="out">4th</div></div>
 <div id="spd" class="out drv">0<small>MPH · <span id="gear">1</span></small></div>
-<div id="keys" class="drv">←→ tilt steer<br>↑↓ tilt fwd / back<br>Space gas · Shift brake<br>R restart</div>
+<div id="keys" class="drv">←→ steer<br>↑↓ nose up / down in the air<br>Space gas · Shift brake<br>R restart</div>
 <div id="tiltnote" class="drv" role="status"></div>
-<div id="ctrl" class="drv"><button class="pedal" id="brk">Brake</button><div id="pad" aria-label="Tilt pad: drag to tilt. Tap to re-centre tilt."><div id="phone"></div><span>Tilt pad</span></div><button class="pedal" id="gas">Gas</button></div>
+<div id="ctrl" class="drv"><div id="pad" aria-label="Steering: put your thumb down anywhere here and slide left or right"><i class="ar">◀</i><div id="knob"></div><i class="ar">▶</i><span>Slide to steer</span></div><div class="pedals"><button class="pedal" id="brk">Brake</button><button class="pedal" id="gas">Gas</button></div></div>
 <div class="garage gar"><div class="gname"><button class="arr" id="prev" aria-label="Previous level">‹</button><div><small id="lnum"></small><b id="lname"></b><p id="ldesc"></p></div><button class="arr" id="next" aria-label="Next level">›</button></div>
 <div class="ltruck"><span id="tname"></span><span id="lstars"></span></div>
 <div id="tstats"></div><div class="grow"><button id="rev">Rev it</button><button class="go" id="drive">Drive</button></div>
-<label class="tiltopt"><input type="checkbox" id="usetilt"> Steer by tilting the phone</label></div>
+<label class="tiltopt"><input type="checkbox" id="usetilt"> Steer by tilting the phone instead</label></div>
 <div id="pop" class="out"></div>
 <div id="res"><div><h2 id="rt"></h2><div class="stars" id="rs"></div><p id="rp"></p><button class="tb" id="nextl">Next level</button> <button class="tb" id="again">Run it again</button> <button class="tb" id="rg">Garage</button></div></div>
 <div id="nogl" hidden><p>The 3D view needs WebGL and the three.js library, which did not load here.</p></div>`);
@@ -49,7 +49,7 @@ try{stars=JSON.parse(localStorage.getItem('bb-stars')||'{}')||{}}catch(e){stars=
 function card(){const l=LEVELS[lv],t=TRUCKS[l.truck],s=stars[lv]||0;$('#lnum').textContent=`Level ${lv+1} of ${LEVELS.length} · ${l.area}`;$('#lname').textContent=l.name;$('#ldesc').textContent=l.desc;$('#tname').textContent=`${t.name} · ${l.limit} s limit`;$('#lstars').textContent='★'.repeat(s)+'☆'.repeat(3-s);$('#tstats').innerHTML=t.st.map((v,k)=>`<div class="st">${SL[k]}<i><b style="width:${v*10}%"></b></i></div>`).join('')}
 card();
 const coarse=matchMedia('(pointer:coarse)').matches;
-const tiltBox=$('#usetilt');tiltBox.checked=coarse&&'DeviceOrientationEvent' in window;
+const tiltBox=$('#usetilt');tiltBox.checked=false;
 if(!('DeviceOrientationEvent' in window))tiltBox.parentNode.hidden=true;
 if(!window.THREE){$('#nogl').hidden=false;$('#drive').disabled=true;return}
 
@@ -261,7 +261,7 @@ function setMute(m){muted=m;const b=$('#mute');b.textContent=m?'Sound off':'Soun
 document.addEventListener('visibilitychange',()=>setMute(muted));
 
 /* ---------- tilt ---------- */
-let tiltOn=false,tiltSeen=0,tiltAsked=0,p0=null,tiltMsg='';const tilt={s:0,p:0};
+let airAssist=true,tiltOn=false,tiltSeen=0,tiltAsked=0,p0=null,tiltMsg='';const tilt={s:0,p:0};
 function onOri(e){if(e.beta==null||e.gamma==null)return;tiltSeen=performance.now();const b=e.beta*DEG,g=e.gamma*DEG;
  const ux=-Math.sin(g)*Math.cos(b),uy=Math.sin(b),uz=Math.cos(g)*Math.cos(b);
  let a=(screen.orientation&&screen.orientation.angle)||window.orientation||0;a=((a%360)+360)%360;let qx=ux,qy=uy;
@@ -328,7 +328,8 @@ function phys(dt){
   tk.w+=(tgt-tk.w)*Math.min(1,5.5*dt);
   const gr=S.grip*(off?0.75:1)*(zn==='mud'?0.55:1)*(1-0.3*Math.max(l,0)+0.35*Math.max(-l,0))*(1-0.2*pw)*(b&&fw>8?0.6:1);
   lt*=Math.exp(-gr*dt);fw-=Math.sign(fw)*Math.min(Math.abs(fw),Math.abs(lt)*0.1*dt);
- }else{tk.w*=Math.exp(-dt);tk.pg+=(l*2.4+0.12)*dt;tk.aL=0}
+ }else{tk.w*=Math.exp(-dt);tk.pg+=(l*2.4+0.12)*dt;tk.aL=0;
+  if(airAssist){const la=clamp(fw*0.35,4,14),ax=tk.x+f0*la,az=tk.z+f1*la,tg=Math.atan2(H(ax-f0*1.6,az-f1*1.6)-H(ax+f0*1.6,az+f1*1.6),3.2);tk.pg+=(tg-tk.pg)*Math.min(1,2.4*dt)}}
  tk.vx=f0*fw+l0*lt;tk.vz=f1*fw+l1*lt;tk.fw=fw;tk.lt=onG?lt:0;
  tk.h+=tk.w*dt;tk.x+=tk.vx*dt;tk.z+=tk.vz*dt;
  const pre=tk.pg,v=vertical(tk,dt,f0,f1,l0,l1);
@@ -396,7 +397,7 @@ function frame(dt){
  let ts=0,tl=0;
  if(live){if(pad.on){ts=pad.s;tl=pad.l}else if(useTilt){ts=clamp(dz(tilt.s,2.5*DEG)/(22*DEG),-1,1);tl=clamp(dz(p0-tilt.p,3*DEG)/(18*DEG),-1,1)}else{ts=ks;tl=kl}}
  if(window.BB&&BB.auto)({s:ts,l:tl}=BB.auto());
- const rate=pad.on||useTilt?14:6;ctl.s+=(ts-ctl.s)*Math.min(1,rate*dt);ctl.l+=(tl-ctl.l)*Math.min(1,rate*dt);
+ const rate=pad.on?10:useTilt?14:6;airAssist=!useTilt&&!kl;ctl.s+=(ts-ctl.s)*Math.min(1,rate*dt);ctl.l+=(tl-ctl.l)*Math.min(1,rate*dt);
  ctl.g=live&&(key.gas||btn.g)?1:0;ctl.b=live&&(key.brake||btn.b)?1:0;if(mode==='done'){ctl.g=0;ctl.b=1}
  $('#pad').classList.toggle('live',useTilt);
  const off=mode==='garage'?false:phys(dt);
@@ -429,7 +430,7 @@ function frame(dt){
   const gy=H(cp.x,cp.z)+1.5;if(cp.y<gy)cp.y=gy;look.set(tk.x+f0*ah,tk.y+(portrait?-1.6:1.2),tk.z+f1*ah);
   cam.position.copy(cp);if(shake>0.01){cam.position.x+=(Math.random()-.5)*shake;cam.position.y+=(Math.random()-.5)*shake}shake*=Math.exp(-4*dt);cam.lookAt(look);setFov(baseFov+Math.min(16,sp*0.35),dt)}
  if(mode!=='garage'){const tm=$('#timer');tm.textContent=tLeft.toFixed(1);tm.classList.toggle('low',tLeft<10);$('#prog').style.width=clamp(tk.z/L.len,0,1)*100+'%';$('#spd').firstChild.nodeValue=Math.round(sp*2.237);$('#gear').textContent=fw<-0.5?'R':gear+1;$('#place').textContent=`${ord(finPlace||place)} / 4`}
- $('#phone').style.transform=`perspective(220px) rotateX(${ctl.l*30}deg) rotate(${ctl.s*28}deg)`;
+ knob.style.transform=`translateX(${ctl.s*knobR}px)`;
  lines(sp);
 }
 let baseFov=60;
@@ -445,11 +446,12 @@ $('#drive').addEventListener('click',start);$('#again').addEventListener('click'
 $('#nextl').addEventListener('click',()=>{setLevel(lv+1);start()});
 $('#rg').addEventListener('click',()=>setMode('garage'));$('#back').addEventListener('click',()=>setMode('garage'));
 $('#mute').addEventListener('click',()=>{setMute(!muted);if(!muted)audioInit()});
-const padEl=$('#pad');
-function padMove(e){const r=padEl.getBoundingClientRect(),R2=r.width/2;pad.s=clamp((e.clientX-r.left-R2)/R2,-1,1);pad.l=clamp(-(e.clientY-r.top-R2)/R2,-1,1);if(Math.hypot(e.clientX-pad.x0,e.clientY-pad.y0)>8)pad.on=1}
-padEl.addEventListener('pointerdown',e=>{padEl.setPointerCapture(e.pointerId);pad.x0=e.clientX;pad.y0=e.clientY;pad.t=performance.now();pad.down=1;if(!tiltOn){pad.on=1;padMove(e)}e.preventDefault()});
-padEl.addEventListener('pointermove',e=>{if(pad.down)padMove(e)});
-const padUp=()=>{if(tiltOn&&!pad.on&&performance.now()-pad.t<300){p0=tilt.p;pop('CENTRED')}pad.on=0;pad.down=0;pad.s=pad.l=0};padEl.addEventListener('pointerup',padUp);padEl.addEventListener('pointercancel',padUp);
+const padEl=$('#pad'),knob=$('#knob');let knobR=40;new ResizeObserver(()=>{knobR=Math.max(20,padEl.clientWidth/2-50)}).observe(padEl);
+const SR=62;/* px of slide for full lock, measured from where the thumb lands */
+function padMove(e){let d=e.clientX-pad.x0;if(Math.abs(d)>SR){pad.x0+=d-Math.sign(d)*SR;d=Math.sign(d)*SR}pad.s=Math.abs(d)<5?0:(d-Math.sign(d)*5)/(SR-5);pad.l=0}
+padEl.addEventListener('pointerdown',e=>{if(pad.down)return;padEl.setPointerCapture(e.pointerId);pad.id=e.pointerId;pad.x0=e.clientX;pad.down=1;pad.on=1;padMove(e);padEl.classList.add('on');e.preventDefault()});
+padEl.addEventListener('pointermove',e=>{if(pad.down&&e.pointerId===pad.id)padMove(e)});
+const padUp=e=>{if(e.pointerId!==pad.id)return;pad.on=0;pad.down=0;pad.s=pad.l=0;padEl.classList.remove('on')};padEl.addEventListener('pointerup',padUp);padEl.addEventListener('pointercancel',padUp);
 for(const[id,k]of[['gas','g'],['brk','b'],['rev','rev']]){const el=$('#'+id);const on=e=>{if(k==='rev')audioInit();btn[k]=1;el.classList.add('on');e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}},offF=()=>{btn[k]=0;el.classList.remove('on')};el.addEventListener('pointerdown',on);el.addEventListener('pointerup',offF);el.addEventListener('pointercancel',offF);el.addEventListener('lostpointercapture',offF);el.addEventListener('contextmenu',e=>e.preventDefault())}
 const KM={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'fwd',KeyW:'fwd',ArrowDown:'back',KeyS:'back',Space:'gas',KeyJ:'gas',ShiftLeft:'brake',ShiftRight:'brake',KeyK:'brake'};
 addEventListener('keydown',e=>{const k=KM[e.code];if(mode==='garage'){if(k==='gas'&&view.matches(':hover')){audioInit();key.gas=1;e.preventDefault()}return}if(k){key[k]=1;e.preventDefault()}if(e.code==='KeyR'){start();e.preventDefault()}});
