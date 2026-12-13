@@ -18,7 +18,7 @@ view.insertAdjacentHTML('beforeend',`
 <div class="garage gar"><div class="gname"><button class="arr" id="prev" aria-label="Previous level">‹</button><div><small id="lnum"></small><b id="lname"></b><p id="ldesc"></p></div><button class="arr" id="next" aria-label="Next level">›</button></div>
 <div class="ltruck"><span id="tname"></span><span id="lstars"></span></div>
 <div id="tstats"></div><p id="lock" hidden></p><div class="grow"><button id="rev">Rev it</button><button id="story" class="tb">Story</button><button class="go" id="drive">Drive</button></div>
-<div class="opts"><label class="tiltopt"><input type="checkbox" id="usetilt"> Tilt steering</label><label class="tiltopt"><input type="checkbox" id="unlock"> Unlock all levels</label></div></div>
+<div class="opts"><label class="tiltopt"><input type="checkbox" id="usetilt"> Tilt steering</label><label class="tiltopt"><input type="checkbox" id="assist"> Steering assist</label><label class="tiltopt"><input type="checkbox" id="unlock"> Unlock all levels</label></div></div>
 <div id="pop" class="out"></div>
 <div id="res"><div><h2 id="rt"></h2><div class="stars" id="rs"></div><p id="rp"></p><div class="say" id="rsay"><b></b><span></span></div><button class="tb" id="nextl">Next level</button> <button class="tb" id="again">Run it again</button> <button class="tb" id="rg">Garage</button></div></div>
 <div id="comic" hidden><div id="panels"></div><div class="cbtn"><button class="tb" id="skip">Skip</button><button class="go" id="letsgo">Let's go!</button></div></div>
@@ -29,10 +29,10 @@ const DEG=Math.PI/180,G=26,RW=7;
 if(!DATA){$('#nogl').hidden=false;return}
 const TRUCKS=DATA.trucks,LEVELS=DATA.levels,CH=DATA.chars,RIVALS=DATA.rivals;
 const SL=['Power','Top speed','Grip','Rumble'];
-let lv=0,L=LEVELS[0],spec=TRUCKS[0],stars={},seen={},unlockAll=false;
+let lv=0,L=LEVELS[0],spec=TRUCKS[0],stars={},seen={},best={},unlockAll=false,assist=true;
 try{stars=JSON.parse(localStorage.getItem('bb2-stars')||'null');if(!stars){stars={};const o=JSON.parse(localStorage.getItem('bb-stars')||'{}')||{};['milk','creek','ridge'].forEach((id,i)=>{if(o[i])stars[id]=o[i]})}
- seen=JSON.parse(localStorage.getItem('bb2-seen')||'{}')||{};unlockAll=localStorage.getItem('bb2-unlock')==='1'}catch(e){stars={};seen={}}
-const save=()=>{try{localStorage.setItem('bb2-stars',JSON.stringify(stars));localStorage.setItem('bb2-seen',JSON.stringify(seen));localStorage.setItem('bb2-unlock',unlockAll?'1':'0')}catch(e){}};
+ seen=JSON.parse(localStorage.getItem('bb2-seen')||'{}')||{};best=JSON.parse(localStorage.getItem('bb2-best')||'{}')||{};unlockAll=localStorage.getItem('bb2-unlock')==='1';assist=localStorage.getItem('bb2-assist')!=='0'}catch(e){stars={};seen={};best={}}
+const save=()=>{try{localStorage.setItem('bb2-stars',JSON.stringify(stars));localStorage.setItem('bb2-seen',JSON.stringify(seen));localStorage.setItem('bb2-unlock',unlockAll?'1':'0');localStorage.setItem('bb2-best',JSON.stringify(best));localStorage.setItem('bb2-assist',assist?'1':'0')}catch(e){}};
 const passed=l=>(stars[l.id]||0)>0;
 const unlocked=i=>unlockAll||i===0||passed(LEVELS[i-1]);
 const isBowl=l=>l.round==='bowl';
@@ -43,14 +43,14 @@ function card(){const l=LEVELS[lv],t=TRUCKS[l.truck],s=stars[l.id]||0,ok=unlocke
  $('#lnum').textContent=isBowl(l)?'Thunder Bowl · stadium race':`Round ${l.round} · ${l.area} · Level ${roadNum(lv)} of ${ROADS}`;
  $('#lname').textContent=l.name;$('#ldesc').textContent=l.desc;
  $('#tname').textContent=`${t.name}${l.stadium?' (stadium spec)':''} · ${l.laps?`${l.laps} laps, top ${l.pass} to pass`:`${l.limit} s limit`}`;
- $('#lstars').textContent='★'.repeat(s)+'☆'.repeat(3-s);
+ $('#lstars').textContent=(best[l.id]?`Best ${best[l.id].toFixed(1)} s  `:'')+'★'.repeat(s)+'☆'.repeat(3-s);
  $('#tstats').innerHTML=t.st.map((v,k)=>`<div class="st">${SL[k]}<i><b style="width:${v*10}%"></b></i></div>`).join('');
  const lk=$('#lock');lk.hidden=ok;if(!ok)lk.textContent=`Locked: finish ${LEVELS[lv-1].name} first, or tick "Unlock all levels".`;
  $('#drive').disabled=!ok;$('#story').disabled=!l.story}
 const coarse=matchMedia('(pointer:coarse)').matches;
 const tiltBox=$('#usetilt');tiltBox.checked=false;
 if(!('DeviceOrientationEvent' in window))tiltBox.parentNode.hidden=true;
-$('#unlock').checked=unlockAll;
+$('#unlock').checked=unlockAll;$('#assist').checked=assist;
 if(!window.THREE){card();$('#nogl').hidden=false;$('#drive').disabled=true;return}
 
 /* ---------- renderer ---------- */
@@ -499,9 +499,9 @@ function start(skipStory){if(!unlocked(lv))return;if(!skipStory&&L.story&&!seen[
  const r=view.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)scrollTo(0,scrollY+r.top-Math.max(0,(innerHeight-r.height)/2))}
 const ord=n=>n+(['th','st','nd','rd'][n]||'th');
 function end(ok,why){if(mode!=='drive')return;failWhy=why||'';const n=1+RIV.length;if(ok&&L.laps&&finPlace>L.pass)ok=false;setMode('done');
- const st=ok?(finPlace===1?3:finPlace===2?2:1):0;if(st>(stars[L.id]||0)){stars[L.id]=st;save()}card();
+ const st=ok?(finPlace===1?3:finPlace===2?2:1):0;let nb=false;if(ok&&(!best[L.id]||raceT<best[L.id])){nb=!!best[L.id];best[L.id]=Math.round(raceT*10)/10;save()}if(st>(stars[L.id]||0)){stars[L.id]=st;save()}card();
  $('#rt').textContent=ok?(finPlace===1?'First place!':'Made it!'):why==='buried'?'Buried!':L.laps?'Not this time!':"Time's up!";$('#rs').textContent=ok?'★'.repeat(st)+'☆'.repeat(3-st):'';
- const air=airTot>0.5?` ${airTot.toFixed(1)} s of air.`:'';
+ const air=(airTot>0.5?` ${airTot.toFixed(1)} s of air.`:'')+(ok?(nb?` New best: ${raceT.toFixed(1)} s!`:` Best ${best[L.id].toFixed(1)} s.`):'');
  $('#rp').textContent=L.laps?`${ord(finPlace)} of ${n} in ${raceT.toFixed(1)} s. ${ok?'Through!':`You needed top ${L.pass}.`}${air}`:ok?`${ord(finPlace)} of ${n}, ${tLeft.toFixed(1)} s to spare, ${hits} ${hits===1?'hit':'hits'}.${air}${L.id==='grav'?(hits?' The cake has a dent in it.':' Not a crumb out of place.'):''}`:`${Math.max(0,Math.round(total()-tk.p))} m short. ${hits} ${hits===1?'hit':'hits'}.${air}`;
  const sy=L.story&&(ok?L.story.win:L.story.lose),rs=$('#rsay');rs.hidden=!sy;if(sy){const c=CH[sy[0]]||[sy[0],'#16130f'];rs.firstChild.textContent=c[0];rs.lastChild.textContent=sy[1];rs.style.setProperty('--c',c[1])}
  $('#nextl').hidden=!(ok&&lv<LEVELS.length-1);if(ok&&lv===LEVELS.length-1)$('#rt').textContent='Contract won!'}
@@ -549,7 +549,9 @@ function phys(dt){
   if(airAssist){const la=clamp(fw*0.35,4,14),ax=tk.x+f0*la,az=tk.z+f1*la,tg=Math.atan2(H(ax-f0*1.6,az-f1*1.6)-H(ax+f0*1.6,az+f1*1.6),3.2);tk.pg+=(tg-tk.pg)*Math.min(1,2.4*dt)}}
  tk.vx=f0*fw+l0*lt;tk.vz=f1*fw+l1*lt;tk.fw=fw;tk.lt=tk.air<0.12?lt:0;
  // shoves: river current and sandstorm gusts
- const pp=smp(sv),nx=Math.cos(pp.h),nz=-Math.sin(pp.h);let push=0;const ck=zn==='ford'&&creekAt(sv);if(ck&&ck.cur)push+=ck.cur;
+ const pp=smp(sv),nx=Math.cos(pp.h),nz=-Math.sin(pp.h);
+ /* steering assist: on the ground and near the road, ease the nose toward the road's direction and gently back toward the middle; strongest with no steering input */
+ if(assist&&tk.air<0.12&&!gap&&Math.abs(pr.d)<RW+8&&fw>3&&mode==='drive'){const sp=clamp((fw-3)/15,0,1),inp=Math.min(1,Math.abs(ctl.s)*1.4);let dh=pp.h-clamp(pr.d*0.045,-0.22,0.22)-tk.h;dh=Math.atan2(Math.sin(dh),Math.cos(dh));if(Math.abs(dh)<0.9)tk.h+=dh*1.5*sp*(1-0.75*inp)*dt}let push=0;const ck=zn==='ford'&&creekAt(sv);if(ck&&ck.cur)push+=ck.cur;
  if(L.wind&&mode==='drive')push+=L.wind*(0.65*Math.sin(clock*0.9)+0.45*Math.sin(clock*2.3+1))*(tk.air?0.3:1);
  if(push){tk.vx+=nx*push*dt;tk.vz+=nz*push*dt}
  tk.h+=tk.w*dt;tk.x+=tk.vx*dt;tk.z+=tk.vz*dt;
@@ -697,7 +699,7 @@ $('#prev').addEventListener('click',()=>setLevel(lv-1));$('#next').addEventListe
 $('#drive').addEventListener('click',()=>start());$('#again').addEventListener('click',()=>start(true));
 $('#nextl').addEventListener('click',()=>{setLevel(lv+1);start()});
 $('#story').addEventListener('click',()=>comic(true));$('#letsgo').addEventListener('click',()=>comicDone(true));$('#skip').addEventListener('click',()=>comicDone(true));
-$('#unlock').addEventListener('change',e=>{unlockAll=e.target.checked;save();card()});
+$('#unlock').addEventListener('change',e=>{unlockAll=e.target.checked;save();card()});$('#assist').addEventListener('change',e=>{assist=e.target.checked;save()});
 $('#rg').addEventListener('click',()=>setMode('garage'));$('#back').addEventListener('click',()=>setMode('garage'));
 $('#mute').addEventListener('click',()=>{setMute(!muted);if(!muted)audioInit()});
 const padEl=$('#pad'),knob=$('#knob');let knobR=40;new ResizeObserver(()=>{knobR=Math.max(20,padEl.clientWidth/2-50)}).observe(padEl);
@@ -716,6 +718,6 @@ if(/[?&]debug\b/.test(location.search))window.BB={tk,RIV,btn,setLevel,start,smp,
 let startLv=0;{const m=/[?&]level=([\w-]+)/.exec(location.search);if(m){const i=LEVELS.findIndex(l=>l.id===m[1]);if(i>=0)startLv=i}}
 setLevel(startLv);
 let last=performance.now();
-function loop(now){const rdt=Math.min(0.05,(now-last)/1000);last=now;const n=(window.BB&&BB.steps)||1,fx=window.BB&&BB.fixed;for(let k=0;k<n;k++)frame((fx?1/60:rdt)*slow);R.render(scene,cam);requestAnimationFrame(loop)}
+function loop(now){const rdt=Math.min(0.05,(now-last)/1000);last=now;const n=window.BB&&BB.steps!=null?BB.steps:1,fx=window.BB&&BB.fixed;for(let k=0;k<n;k++)frame((fx?1/60:rdt)*slow);R.render(scene,cam);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 })();
