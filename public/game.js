@@ -18,7 +18,7 @@ view.insertAdjacentHTML('beforeend',`
 <div class="garage gar"><div class="gname"><button class="arr" id="prev" aria-label="Previous level">‹</button><div><small id="lnum"></small><b id="lname"></b><p id="ldesc"></p></div><button class="arr" id="next" aria-label="Next level">›</button></div>
 <div class="ltruck"><span id="tname"></span><span id="lstars"></span></div>
 <div id="tstats"></div><p id="lock" hidden></p><div class="grow"><button id="rev">Rev it</button><button id="story" class="tb">Story</button><button class="go" id="drive">Drive</button></div>
-<div class="opts"><label class="tiltopt"><input type="checkbox" id="usetilt"> Tilt steering</label><label class="tiltopt"><input type="checkbox" id="assist"> Steering assist</label><label class="tiltopt"><input type="checkbox" id="unlock"> Unlock all levels</label></div></div>
+<div class="opts"><label class="tiltopt"><input type="checkbox" id="usetilt"> Tilt steering</label><label class="tiltopt"><input type="checkbox" id="assist"> Steering assist</label></div></div>
 <div id="pop" class="out"></div>
 <div id="res"><div><h2 id="rt"></h2><div class="stars" id="rs"></div><p id="rp"></p><div class="say" id="rsay"><b></b><span></span></div><button class="tb" id="nextl">Next level</button> <button class="tb" id="again">Run it again</button> <button class="tb" id="rg">Garage</button></div></div>
 <div id="comic" hidden><div id="panels"></div><div class="cbtn"><button class="tb" id="skip">Skip</button><button class="go" id="letsgo">Let's go!</button></div></div>
@@ -31,10 +31,12 @@ const TRUCKS=DATA.trucks,LEVELS=DATA.levels,CH=DATA.chars,RIVALS=DATA.rivals;
 const SL=['Power','Top speed','Grip','Rumble'];
 let lv=0,L=LEVELS[0],spec=TRUCKS[0],stars={},seen={},best={},unlockAll=false,assist=true;
 try{stars=JSON.parse(localStorage.getItem('bb2-stars')||'null');if(!stars){stars={};const o=JSON.parse(localStorage.getItem('bb-stars')||'{}')||{};['milk','creek','ridge'].forEach((id,i)=>{if(o[i])stars[id]=o[i]})}
- seen=JSON.parse(localStorage.getItem('bb2-seen')||'{}')||{};best=JSON.parse(localStorage.getItem('bb2-best')||'{}')||{};unlockAll=localStorage.getItem('bb2-unlock')==='1';assist=localStorage.getItem('bb2-assist')!=='0'}catch(e){stars={};seen={};best={}}
-const save=()=>{try{localStorage.setItem('bb2-stars',JSON.stringify(stars));localStorage.setItem('bb2-seen',JSON.stringify(seen));localStorage.setItem('bb2-unlock',unlockAll?'1':'0');localStorage.setItem('bb2-best',JSON.stringify(best));localStorage.setItem('bb2-assist',assist?'1':'0')}catch(e){}};
+ seen=JSON.parse(localStorage.getItem('bb2-seen')||'{}')||{};best=JSON.parse(localStorage.getItem('bb2-best')||'{}')||{};assist=localStorage.getItem('bb2-assist')!=='0'}catch(e){stars={};seen={};best={}}
+const save=()=>{try{localStorage.setItem('bb2-stars',JSON.stringify(stars));localStorage.setItem('bb2-seen',JSON.stringify(seen));localStorage.setItem('bb2-best',JSON.stringify(best));localStorage.setItem('bb2-assist',assist?'1':'0')}catch(e){}};
 const passed=l=>(stars[l.id]||0)>0;
-const unlocked=i=>unlockAll||i===0||passed(LEVELS[i-1]);
+/* levels open strictly in order: every level before this one must be passed */
+const unlocked=i=>{if(unlockAll)return true;for(let k=0;k<i;k++)if(!passed(LEVELS[k]))return false;return true};
+const nextLevel=()=>{let i=0;while(i<LEVELS.length-1&&passed(LEVELS[i]))i++;return i};
 const isBowl=l=>l.round==='bowl';
 function roadNum(i){let n=0;for(let k=0;k<=i;k++)if(!isBowl(LEVELS[k]))n++;return n}
 const ROADS=LEVELS.filter(l=>!isBowl(l)).length;
@@ -45,12 +47,12 @@ function card(){const l=LEVELS[lv],t=TRUCKS[l.truck],s=stars[l.id]||0,ok=unlocke
  $('#tname').textContent=`${t.name}${l.stadium?' (stadium spec)':''} · ${l.laps?`${l.laps} laps, top ${l.pass} to pass`:`${l.limit} s limit`}`;
  $('#lstars').textContent=(best[l.id]?`Best ${best[l.id].toFixed(1)} s  `:'')+'★'.repeat(s)+'☆'.repeat(3-s);
  $('#tstats').innerHTML=t.st.map((v,k)=>`<div class="st">${SL[k]}<i><b style="width:${v*10}%"></b></i></div>`).join('');
- const lk=$('#lock');lk.hidden=ok;if(!ok)lk.textContent=`Locked: finish ${LEVELS[lv-1].name} first, or tick "Unlock all levels".`;
+ const lk=$('#lock');lk.hidden=ok;if(!ok)lk.textContent=`Locked: levels open in order. Next up is ${LEVELS[nextLevel()].name}.`;
  $('#drive').disabled=!ok;$('#story').disabled=!l.story}
 const coarse=matchMedia('(pointer:coarse)').matches;
 const tiltBox=$('#usetilt');tiltBox.checked=false;
 if(!('DeviceOrientationEvent' in window))tiltBox.parentNode.hidden=true;
-$('#unlock').checked=unlockAll;$('#assist').checked=assist;
+$('#assist').checked=assist;
 if(!window.THREE){card();$('#nogl').hidden=false;$('#drive').disabled=true;return}
 
 /* ---------- renderer ---------- */
@@ -428,25 +430,41 @@ function stepParticles(dt){const c=cam.position;
 
 /* ---------- V8 sound and ambience ---------- */
 let AC=null,MS=null,muted=false,WAVE=null,NB=null,VP=null,VR=null,SQ=null,AMB=null,AMBF=null;
-function v8Wave(){const N=2048,Hn=220,sig=new Float32Array(N),off=[0,.014,-.009,.022,-.016,.007,.019,-.012],amp=[1,.76,.94,.68,.98,.8,.72,.9];
- for(let p=0;p<8;p++){const c=(p/8+off[p])*N;for(let i=0;i<N;i++){let t=(i-c)/N;t-=Math.floor(t);const s=t*8;if(s<1.5)sig[i]+=amp[p]*Math.exp(-s*4.2)*Math.sin(s*Math.PI*2*1.4)}}
+/* Cross-plane V8: eight exhaust pulses per two crank turns, unevenly spaced and alternating
+   between the banks, each a short low ring. That unevenness is the muscle-car burble. */
+function v8Wave(){const N=2048,Hn=200,sig=new Float32Array(N),off=[0,.031,-.018,.042,-.027,.012,.036,-.022],amp=[1,.58,.97,.52,.92,.64,.84,.6];
+ for(let p=0;p<8;p++){const c=(p/8+off[p])*N;for(let i=0;i<N;i++){let t=(i-c)/N;t-=Math.floor(t);const s=t*8;if(s<1.9)sig[i]+=amp[p]*Math.exp(-s*3.1)*(Math.sin(s*Math.PI*2*0.9)+0.35*Math.sin(s*Math.PI*2*2.7))}}
  const re=new Float32Array(Hn+1),im=new Float32Array(Hn+1);for(let k=1;k<=Hn;k++){let a=0,b=0;for(let i=0;i<N;i++){const w=2*Math.PI*k*i/N;a+=sig[i]*Math.cos(w);b+=sig[i]*Math.sin(w)}re[k]=a/N;im[k]=b/N}
  return AC.createPeriodicWave(re,im)}
 function curve(k){const c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;c[i]=Math.tanh(k*x)/Math.tanh(k)}return c}
 function noiseSrc(){const n=AC.createBufferSource();n.buffer=NB;n.loop=true;n.start();return n}
 function voice(level){
- const o1=AC.createOscillator(),o2=AC.createOscillator();o1.setPeriodicWave(WAVE);o2.setPeriodicWave(WAVE);o2.detune.value=9;
+ const o1=AC.createOscillator(),o2=AC.createOscillator();o1.setPeriodicWave(WAVE);o2.setPeriodicWave(WAVE);o2.detune.value=14;
  const mix=AC.createGain();mix.gain.value=0.5;o1.connect(mix);o2.connect(mix);
- const pre=AC.createGain();mix.connect(pre);const ws=AC.createWaveShaper();ws.curve=curve(2.6);ws.oversample='2x';pre.connect(ws);
- const lp=AC.createBiquadFilter();lp.type='lowpass';lp.Q.value=0.8;ws.connect(lp);
- const pk=AC.createBiquadFilter();pk.type='peaking';pk.frequency.value=95;pk.Q.value=1.1;pk.gain.value=9;lp.connect(pk);
- const ls=AC.createBiquadFilter();ls.type='lowshelf';ls.frequency.value=180;ls.gain.value=5;pk.connect(ls);
+ // body: soft-clipped, dark and chesty
+ const pre=AC.createGain();mix.connect(pre);const ws=AC.createWaveShaper();ws.curve=curve(3.2);ws.oversample='2x';pre.connect(ws);
+ const lp=AC.createBiquadFilter();lp.type='lowpass';lp.Q.value=1.1;ws.connect(lp);
+ const pk=AC.createBiquadFilter();pk.type='peaking';pk.frequency.value=70;pk.Q.value=0.9;pk.gain.value=11;lp.connect(pk);
+ const pipe=AC.createBiquadFilter();pipe.type='peaking';pipe.Q.value=2.2;pipe.gain.value=6;pk.connect(pipe);
+ const ls=AC.createBiquadFilter();ls.type='lowshelf';ls.frequency.value=140;ls.gain.value=6;pipe.connect(ls);
  const out=AC.createGain();out.gain.value=0;ls.connect(out);out.connect(MS);
- const nb=AC.createBiquadFilter();nb.type='bandpass';nb.frequency.value=1700;nb.Q.value=0.9;const ng=AC.createGain();ng.gain.value=0;noiseSrc().connect(nb);nb.connect(ng);ng.connect(out);
- o1.start();o2.start();
- return{set(rpm,load,vol){const t=AC.currentTime,u=clamp((rpm-800)/5200,0,1),f=rpm/120*(1+(Math.random()-.5)*0.06*(1-u));
-  o1.frequency.setTargetAtTime(f,t,0.03);o2.frequency.setTargetAtTime(f,t,0.03);pre.gain.setTargetAtTime(0.8+load*2.4,t,0.05);
-  lp.frequency.setTargetAtTime(280+u*1700+load*1700,t,0.05);ng.gain.setTargetAtTime(load*u*0.1,t,0.05);out.gain.setTargetAtTime(vol*level*(0.32+0.3*load+0.18*u),t,0.06)}}}
+ // rasp: a harder-clipped, higher band that opens up under load
+ const rpre=AC.createGain();mix.connect(rpre);const rws=AC.createWaveShaper();rws.curve=curve(9);rpre.connect(rws);const rbp=AC.createBiquadFilter();rbp.type='bandpass';rbp.Q.value=0.8;rws.connect(rbp);const rg=AC.createGain();rg.gain.value=0;rbp.connect(rg);rg.connect(out);
+ // intake roar
+ const nb=AC.createBiquadFilter();nb.type='bandpass';nb.frequency.value=900;nb.Q.value=0.7;const ng=AC.createGain();ng.gain.value=0;noiseSrc().connect(nb);nb.connect(ng);ng.connect(out);
+ // big-cam lope: the idle surges and sags every couple of engine cycles
+ const lfo=AC.createOscillator();lfo.type='sine';lfo.frequency.value=2.6;const lg=AC.createGain();lg.gain.value=0;lfo.connect(lg);lg.connect(out.gain);
+ const hunt=AC.createOscillator();hunt.frequency.value=1.3;const hg=AC.createGain();hg.gain.value=0;hunt.connect(hg);hg.connect(o1.frequency);hg.connect(o2.frequency);
+ o1.start();o2.start();lfo.start();hunt.start();
+ return{set(rpm,load,vol){const t=AC.currentTime,u=clamp((rpm-700)/5400,0,1),idle=Math.pow(1-clamp((rpm-700)/1500,0,1),2),f=rpm/120*(1+(Math.random()-.5)*0.08*idle);
+  o1.frequency.setTargetAtTime(f,t,0.03);o2.frequency.setTargetAtTime(f,t,0.03);hg.gain.setTargetAtTime(f*0.06*idle,t,0.1);
+  pre.gain.setTargetAtTime(1+load*2.6,t,0.05);rpre.gain.setTargetAtTime(0.6+load*1.6,t,0.05);
+  lp.frequency.setTargetAtTime(220+u*1100+load*900,t,0.05);pipe.frequency.setTargetAtTime(clamp(f*2.2,90,420),t,0.05);rbp.frequency.setTargetAtTime(500+u*900,t,0.05);
+  const base=vol*level*(0.31+0.24*load+0.14*u);
+  rg.gain.setTargetAtTime(base*load*(0.15+0.5*u)*0.5,t,0.05);ng.gain.setTargetAtTime(load*u*0.07,t,0.05);
+  lfo.frequency.setTargetAtTime(f*0.25,t,0.1);lg.gain.setTargetAtTime(base*0.55*idle,t,0.1);out.gain.setTargetAtTime(base,t,0.06)}}}
+/* crackle and pop on the overrun */
+let popT=0;function overrun(dt,rpm,g){if(!AC||g||rpm<2200){popT=0;return}popT-=dt;if(popT<=0){popT=0.05+Math.random()*0.22;const big=Math.random()<0.18;bang(big?260:380+Math.random()*500,big?0.12:0.04,big?1.1:0.35+Math.random()*0.4)}}
 function audioInit(){if(AC){if(AC.state!=='running')AC.resume();return}
  try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
  const comp=AC.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;MS=AC.createGain();MS.gain.value=muted?0:1;MS.connect(comp);comp.connect(AC.destination);
@@ -614,12 +632,12 @@ function bumps(){for(const r of RIV){const dx=r.x-tk.x,dz2=r.z-tk.z,f0=Math.sin(
 /* ---------- frame ---------- */
 function drivetrain(dt,fw,g,air){
  const sp=Math.abs(fw)/spec.top;let tgt=800+sp/GRR[gear]*5000;
- if(gear===0&&g&&!air)tgt=Math.max(tgt,2800+sp*9000);if(air&&g)tgt=6200;if(!g)tgt=Math.max(800,tgt*0.97);
- if(mode==='garage')tgt=btn.rev||key.gas?5600:780;
+ if(gear===0&&g&&!air)tgt=Math.max(tgt,2800+sp*9000);if(air&&g)tgt=6200;if(!g)tgt=Math.max(700,tgt*0.97);
+ if(mode==='garage')tgt=btn.rev||key.gas?5600:680;
  if(mode!=='garage'&&gear<3&&800+sp/GRR[gear]*5000>5700&&!air){gear++;shiftT=0.14;if(g){bang(700,0.08,0.9);puff(0xff7a22,1.5,truck.pipe,tk.vx*0.7,tk.vz*0.7,0.3)}}
  else if(gear>0&&800+sp/GRR[gear-1]*5000<4500)gear--;
- rpm+=(clamp(tgt,750,6300)-rpm)*Math.min(1,(g||btn.rev?9:5)*dt);if(shiftT>0){shiftT-=dt;rpm-=1800*dt*6}
- return clamp(rpm,700,6400)}
+ rpm+=(clamp(tgt,660,6300)-rpm)*Math.min(1,(g||btn.rev?9:5)*dt);if(shiftT>0){shiftT-=dt;rpm-=1800*dt*6}
+ return clamp(rpm,640,6400)}
 let ltT=6,thunder=0,airCam=0;
 function frame(dt){
  clock+=dt;
@@ -660,7 +678,7 @@ function frame(dt){
  const lit=W.lights>0.5&&mode!=='garage';head.intensity=lit?2.4:0;t.beam.visible=W.lights>0.5;if(lit){t.front.getWorldPosition(V);head.position.copy(V);head.target.position.set(V.x+Math.sin(tk.h)*30,V.y-2,V.z+Math.cos(tk.h)*30);head.target.updateMatrixWorld()}
  const air=tk.air>0.05,load=mode==='garage'?(btn.rev||key.gas?1:0):ctl.g*(shiftT>0?0.15:1);
  const rp=drivetrain(dt,fw,ctl.g,air);
- if(AC){VP.set(rp,load,1);let nd=1e9,nr=null;for(const r of RIV){const d=Math.hypot(r.x-tk.x,r.z-tk.z);if(d<nd){nd=d;nr=r}}
+ if(AC){VP.set(rp,load,1);overrun(dt,rp,ctl.g||(mode==='garage'&&(btn.rev||key.gas)));let nd=1e9,nr=null;for(const r of RIV){const d=Math.hypot(r.x-tk.x,r.z-tk.z);if(d<nd){nd=d;nr=r}}
   VR.set(nr?900+clamp(nr.v/nr.sp.top,0,1)*4200+Math.sin(clock*0.7)*300:800,nr&&nr.v>1?0.8:0.1,mode==='garage'?0.25:1/(1+nd/14));
   SQ.gain.setTargetAtTime(clamp((Math.abs(tk.dv||0)-0.1)*1.6+(Math.abs(tk.lt)-2.5)/9,0,0.45)+(ctl.g&&gear===0&&fw<12&&fw>1&&!air?0.25:0),AC.currentTime,0.05);
   const amb=L.stadium?0.16+0.1*Math.sin(clock*0.4)+(mode==='done'?0.15:0):W.rain*0.22+W.dust*0.3+W.snow*0.06+(L.wind?0.05:0);AMB.gain.setTargetAtTime(amb,AC.currentTime,0.3);AMBF.frequency.setTargetAtTime(L.stadium?650:W.dust>0.5?500:1600,AC.currentTime,0.3)}
@@ -699,7 +717,7 @@ $('#prev').addEventListener('click',()=>setLevel(lv-1));$('#next').addEventListe
 $('#drive').addEventListener('click',()=>start());$('#again').addEventListener('click',()=>start(true));
 $('#nextl').addEventListener('click',()=>{setLevel(lv+1);start()});
 $('#story').addEventListener('click',()=>comic(true));$('#letsgo').addEventListener('click',()=>comicDone(true));$('#skip').addEventListener('click',()=>comicDone(true));
-$('#unlock').addEventListener('change',e=>{unlockAll=e.target.checked;save();card()});$('#assist').addEventListener('change',e=>{assist=e.target.checked;save()});
+$('#assist').addEventListener('change',e=>{assist=e.target.checked;save()});
 $('#rg').addEventListener('click',()=>setMode('garage'));$('#back').addEventListener('click',()=>setMode('garage'));
 $('#mute').addEventListener('click',()=>{setMute(!muted);if(!muted)audioInit()});
 const padEl=$('#pad'),knob=$('#knob');let knobR=40;new ResizeObserver(()=>{knobR=Math.max(20,padEl.clientWidth/2-50)}).observe(padEl);
@@ -714,8 +732,8 @@ addEventListener('keydown',e=>{const k=KM[e.code];if(!$('#comic').hidden)return;
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)key[k]=0});
 addEventListener('blur',()=>{for(const k in key)key[k]=0});
 
-if(/[?&]debug\b/.test(location.search))window.BB={tk,RIV,btn,setLevel,start,smp,at,proj,H,lvl:()=>L,rd:()=>RD,mode:()=>mode,stars:()=>stars,levels:LEVELS,hz:()=>HZ,air:()=>airTot,info:()=>({raceT,tLeft,place,hits,airTot,p:tk.p,av:AV&&AV.s}),steps:1,noStory:1};
-let startLv=0;{const m=/[?&]level=([\w-]+)/.exec(location.search);if(m){const i=LEVELS.findIndex(l=>l.id===m[1]);if(i>=0)startLv=i}}
+if(/[?&]debug\b/.test(location.search))window.BB={tk,RIV,btn,setLevel,start,smp,at,proj,H,lvl:()=>L,rd:()=>RD,mode:()=>mode,stars:()=>stars,levels:LEVELS,hz:()=>HZ,unlock:v=>{unlockAll=!!v;card()},air:()=>airTot,info:()=>({raceT,tLeft,place,hits,airTot,p:tk.p,av:AV&&AV.s}),steps:1,noStory:1};
+let startLv=nextLevel();{const m=/[?&]level=([\w-]+)/.exec(location.search);if(m){const i=LEVELS.findIndex(l=>l.id===m[1]);if(i>=0&&unlocked(i))startLv=i}}
 setLevel(startLv);
 let last=performance.now();
 function loop(now){const rdt=Math.min(0.05,(now-last)/1000);last=now;const n=window.BB&&BB.steps!=null?BB.steps:1,fx=window.BB&&BB.fixed;for(let k=0;k<n;k++)frame((fx?1/60:rdt)*slow);R.render(scene,cam);requestAnimationFrame(loop)}
